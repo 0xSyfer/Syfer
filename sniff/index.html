@@ -1,0 +1,508 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sniff: a truth score on every X account</title>
+<meta name="description" content="Sniff is a Chrome extension that puts a truth score next to every profile picture on X: real audience, fake followers, a fair price per post, book or not. Free plan, Pro audits.">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#ffffff">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; form-action 'none'; img-src 'self' data:; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self'; connect-src 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="canonical" href="https://syfer.fun/sniff/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Syfer">
+<meta property="og:url" content="https://syfer.fun/sniff/">
+<meta property="og:title" content="Sniff: a truth score on every X account">
+<meta property="og:description" content="Sniff is a Chrome extension that puts a truth score next to every profile picture on X: real audience, fake followers, a fair price per post, book or not. Free plan, Pro audits.">
+<meta property="og:image" content="https://syfer.fun/sniff/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sniff: A truth score on every X account.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@0xSyfer">
+<meta name="twitter:title" content="Sniff: a truth score on every X account">
+<meta name="twitter:description" content="Sniff is a Chrome extension that puts a truth score next to every profile picture on X: real audience, fake followers, a fair price per post, book or not. Free plan, Pro audits.">
+<meta name="twitter:image" content="https://syfer.fun/sniff/og.png">
+<link rel="icon" href="../apps/mascots/sniff.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&family=Space+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="../styles.css?v=45e74bdf">
+<link rel="stylesheet" href="../apps/apps.css?v=afb0de2e">
+<script src="../apps/apps.js?v=00ecf7a2"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Sniff","description":"Sniff is a Chrome extension that puts a truth score next to every profile picture on X: real audience, fake followers, a fair price per post, book or not. Free plan, Pro audits.","url":"https://syfer.fun/sniff/","applicationCategory":"BrowserApplication","operatingSystem":"Chrome","offers":[{"@type":"Offer","name":"Free","price":"0","priceCurrency":"USD"},{"@type":"Offer","name":"Sniff Pro, monthly","price":"6","priceCurrency":"USD"},{"@type":"Offer","name":"Sniff Pro, lifetime","price":"39","priceCurrency":"USD"}]}</script>
+</head>
+<body class="apps t-sniff">
+<header class="bar">
+  <a class="brand" href="../">SYFER</a>
+  <nav class="appnav" aria-label="Syfer apps"><a class="t-aurora" href="../aurora/" title="Aurora"><svg class="mascot" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="8 1 104 104">
+<defs>
+<linearGradient id="b-1w" x1=".15" y1=".05" x2=".85" y2="1"><stop offset="0" stop-color="#7FFBD9"/><stop offset=".45" stop-color="#7AA8FF"/><stop offset="1" stop-color="#D98BFF"/></linearGradient>
+<radialGradient id="s-1w" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff" stop-opacity=".8"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+<linearGradient id="c1-1w" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#3DF5B5"/><stop offset="1" stop-color="#3DF5B5" stop-opacity=".35"/></linearGradient>
+<linearGradient id="c2-1w" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#3CC8FF"/><stop offset="1" stop-color="#3CC8FF" stop-opacity=".35"/></linearGradient>
+<linearGradient id="c3-1w" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#B48CFF"/><stop offset="1" stop-color="#F27CF0" stop-opacity=".4"/></linearGradient>
+</defs>
+<path d="M40 42c-9-6-13-15-11-24 4 8 10 12 17 17z" fill="url(#c1-1w)"/>
+<path d="M46 36C38 25 41 13 49 6c-1 10 5 17 4 28z" fill="url(#c1-1w)"/>
+<path d="M56 31c-3-13 4-24 15-29-5 10-1 19-6 29z" fill="url(#c2-1w)"/>
+<path d="M67 35c5-10 13-15 23-15-6 6-9 12-14 19z" fill="url(#c3-1w)"/>
+<path d="M60 28c23 0 38 17 38 39s-16 37-38 37-38-15-38-37 15-39 38-39z" fill="url(#b-1w)"/>
+<ellipse cx="46" cy="47" rx="16" ry="9" fill="url(#s-1w)" transform="rotate(-24 46 47)"/>
+<ellipse cx="47" cy="68" rx="7" ry="9" fill="#141632"/><ellipse cx="73" cy="68" rx="7" ry="9" fill="#141632"/>
+<circle cx="49.6" cy="64.4" r="2.7" fill="#fff"/><circle cx="75.6" cy="64.4" r="2.7" fill="#fff"/>
+<ellipse cx="37" cy="80" rx="6" ry="3.6" fill="#FF6FB5" opacity=".55"/><ellipse cx="83" cy="80" rx="6" ry="3.6" fill="#FF6FB5" opacity=".55"/>
+<path d="M55 81q5 5 10 0" fill="none" stroke="#141632" stroke-width="2.8" stroke-linecap="round"/>
+</svg><span>Aurora</span></a><a class="t-flock" href="../flock/" title="Flock"><svg class="mascot" aria-hidden="true" focusable="false" viewBox="8 4 104 104" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="fk1z94b-1x" x1=".25" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="#FFE27A"/><stop offset=".55" stop-color="#FFC233"/><stop offset="1" stop-color="#F29A12"/></linearGradient>
+<linearGradient id="fk1z94w-1x" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFB21A"/><stop offset="1" stop-color="#E07F0A"/></linearGradient>
+<radialGradient id="fk1z94g-1x" cx="50%" cy="58%" r="50%"><stop offset="0" stop-color="#FFC233" stop-opacity=".3"/><stop offset="1" stop-color="#FFC233" stop-opacity="0"/></radialGradient>
+</defs>
+
+<g>
+<path d="M58 22c-2-8 2-13 8-14-3 4-2 8 0 11 2-5 7-7 11-6-5 3-7 7-7 11z" fill="#F29A12"/>
+<path d="M60 22c22 0 38 17 38 40 0 22-17 36-38 36S22 84 22 62c0-23 16-40 38-40z" fill="url(#fk1z94b-1x)"/>
+<path d="M27 62c-9 2-14 10-12 19 8-1 15-6 18-13z" fill="url(#fk1z94w-1x)"/>
+<path d="M93 62c9 2 14 10 12 19-8-1-15-6-18-13z" fill="url(#fk1z94w-1x)"/>
+<ellipse cx="48" cy="40" rx="12" ry="6" fill="#fff" opacity=".35" transform="rotate(-18 48 40)"/>
+<path d="M60 70c11 0 19 6 19 14S71 97 60 97s-19-5-19-13 8-14 19-14z" fill="#FFF3C4" opacity=".75"/>
+<g><circle cx="47" cy="56" r="5.2" fill="#2A1A05"/><circle cx="73" cy="56" r="5.2" fill="#2A1A05"/><circle cx="48.8" cy="54.2" r="1.9" fill="#fff"/><circle cx="74.8" cy="54.2" r="1.9" fill="#fff"/></g>
+<ellipse cx="40" cy="67" rx="4.6" ry="2.8" fill="#FF8A5B" opacity=".55"/><ellipse cx="80" cy="67" rx="4.6" ry="2.8" fill="#FF8A5B" opacity=".55"/>
+<path d="M54 63h12l-6 7z" fill="#F07A0A" stroke="#C45E05" stroke-width="1.2" stroke-linejoin="round"/>
+</g>
+</svg><span>Flock</span></a><a class="t-snip" href="../snip/" title="Snip"><svg class="mascot" aria-hidden="true" focusable="false" viewBox="4 9 112 112" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="sn1cy9b-1y" x1=".2" y1="0" x2=".8" y2="1"><stop offset="0" stop-color="#FF7A7F"/><stop offset=".5" stop-color="#FF3347"/><stop offset="1" stop-color="#D4183A"/></linearGradient>
+<linearGradient id="sn1cy9a-1y" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF5A64"/><stop offset="1" stop-color="#E0213F"/></linearGradient>
+<radialGradient id="sn1cy9g-1y" cx="50%" cy="60%" r="50%"><stop offset="0" stop-color="#FF3347" stop-opacity=".28"/><stop offset="1" stop-color="#FF3347" stop-opacity="0"/></radialGradient>
+</defs>
+
+<g>
+<g fill="none" stroke="#D4183A" stroke-width="4.2" stroke-linecap="round"><path d="M35 88l-11 8"/><path d="M40 94l-8 11"/><path d="M85 88l11 8"/><path d="M80 94l8 11"/></g>
+<g><path d="M33 73Q19 70 18 57" fill="none" stroke="url(#sn1cy9a-1y)" stroke-width="7" stroke-linecap="round"/>
+<g><path d="M18 46L24.5 34.7A13 13 0 0 1 18 59Z" fill="url(#sn1cy9b-1y)"/><path d="M18 46L18 59A13 13 0 0 1 11.5 34.7Z" fill="url(#sn1cy9b-1y)"/></g></g>
+<g transform="translate(120 0) scale(-1 1)"><g><path d="M33 73Q19 70 18 57" fill="none" stroke="url(#sn1cy9a-1y)" stroke-width="7" stroke-linecap="round"/>
+<g><path d="M18 46L24.5 34.7A13 13 0 0 1 18 59Z" fill="url(#sn1cy9b-1y)"/><path d="M18 46L18 59A13 13 0 0 1 11.5 34.7Z" fill="url(#sn1cy9b-1y)"/></g></g></g>
+<path d="M49 58L46 42M71 58L74 42" stroke="#E0213F" stroke-width="5" stroke-linecap="round"/>
+<ellipse cx="60" cy="76" rx="35" ry="25" fill="url(#sn1cy9b-1y)"/>
+<ellipse cx="49" cy="65" rx="14" ry="5.5" fill="#fff" opacity=".3" transform="rotate(-12 49 65)"/>
+<g><circle cx="46" cy="36" r="10.5" fill="#fff" stroke="#E0213F" stroke-width="2.2"/><circle cx="74" cy="36" r="10.5" fill="#fff" stroke="#E0213F" stroke-width="2.2"/>
+<g><circle cx="47" cy="37" r="5.2" fill="#17111C"/><circle cx="75" cy="37" r="5.2" fill="#17111C"/><circle cx="48.8" cy="35" r="1.8" fill="#fff"/><circle cx="76.8" cy="35" r="1.8" fill="#fff"/></g></g>
+
+
+<ellipse cx="44" cy="82" rx="5" ry="3" fill="#FFC2CC" opacity=".75"/><ellipse cx="76" cy="82" rx="5" ry="3" fill="#FFC2CC" opacity=".75"/>
+<path d="M55 80q5 5 10 0" fill="none" stroke="#6E0B1F" stroke-width="2.6" stroke-linecap="round"/>
+</g>
+
+</svg><span>Snip</span></a><a class="t-sniff" href="../sniff/" aria-current="page" title="Sniff"><svg class="mascot" aria-hidden="true" focusable="false" viewBox="5 6 110 110" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="sf1zw4e-1z" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B07448"/><stop offset="1" stop-color="#7E4B2C"/></linearGradient>
+<linearGradient id="sf1zw4f-1z" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBEBD6"/><stop offset="1" stop-color="#F1D6B4"/></linearGradient>
+<radialGradient id="sf1zw4n-1z" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#3A3350"/><stop offset="1" stop-color="#14111F"/></radialGradient>
+<radialGradient id="sf1zw4g-1z" cx="50%" cy="55%" r="50%"><stop offset="0" stop-color="#7C5CFF" stop-opacity=".22"/><stop offset="1" stop-color="#7C5CFF" stop-opacity="0"/></radialGradient>
+</defs>
+
+<g>
+<path d="M33 34C15 36 7 58 11 80c2 11 13 14 18 5 6-11 9-29 13-42z" fill="url(#sf1zw4e-1z)"/>
+<path d="M87 34c18 2 26 24 22 46-2 11-13 14-18 5-6-11-9-29-13-42z" fill="url(#sf1zw4e-1z)"/>
+<path d="M60 22c21 0 34 15 34 37 0 24-15 41-34 41S26 83 26 59c0-22 13-37 34-37z" fill="url(#sf1zw4f-1z)"/>
+<path d="M36 36c6-9 14-14 24-14s18 5 24 14c-6 7-14 10-24 10s-18-3-24-10z" fill="#C98B5B"/>
+<path d="M60 24c-3 8-4 20-3 34h6c1-14 0-26-3-34z" fill="#FFF8EE"/>
+<ellipse cx="73.5" cy="58" rx="10" ry="9" fill="#C98B5B"/>
+<g><g><circle cx="46.5" cy="58.5" r="5" fill="#14111F"/><circle cx="73.5" cy="58.5" r="5" fill="#14111F"/><circle cx="48.4" cy="56.8" r="1.8" fill="#fff"/><circle cx="75.4" cy="56.8" r="1.8" fill="#fff"/></g></g>
+<ellipse cx="38" cy="71" rx="5" ry="3" fill="#FF9BB0" opacity=".5"/><ellipse cx="82" cy="71" rx="5" ry="3" fill="#FF9BB0" opacity=".5"/>
+<ellipse cx="60" cy="79" rx="19" ry="14" fill="#FFF8EE"/>
+<path d="M60 76v4M53 81q7 6 14 0" fill="none" stroke="#14111F" stroke-width="2.4" stroke-linecap="round"/>
+<g><path d="M60 64c6 0 10 2 10 6s-5 7-10 7-10-3-10-7 4-6 10-6z" fill="url(#sf1zw4n-1z)"/><ellipse cx="57" cy="66.5" rx="3" ry="1.5" fill="#fff" opacity=".7"/></g>
+</g>
+</svg><span>Sniff</span></a><a class="t-pyre" href="../pyre/" title="Pyre"><svg class="mascot" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="6 2 108 108"><defs><linearGradient id="pyb-20" x1=".3" y1="1" x2=".6" y2="0"><stop offset="0" stop-color="#E8380F"/><stop offset=".55" stop-color="#FF6A26"/><stop offset="1" stop-color="#FFA63A"/></linearGradient><linearGradient id="pyc-20" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#FFC94A"/><stop offset="1" stop-color="#FFF2BF"/></linearGradient></defs><path fill="url(#pyb-20)" d="M60 108C40.5 108 26 93.5 26 75c0-10 4-18 9-25-1-7-3-13-6-19 8 3 14 8 17 15 1-14 7-25 18-38 1 11 3 19 7 26 1 3 1 7 0 11 4-5 10-8 17-9-3 7-3 13-1 20 4 6 7 12 7 20C94 93.5 79.5 108 60 108Z"/><ellipse cx="53" cy="36" rx="3.6" ry="9" fill="#fff" opacity=".32" transform="rotate(24 53 36)"/><path fill="url(#pyc-20)" d="M60 101c-12 0-20.5-8.8-20.5-20.5 0-9.4 5.6-15.5 11.2-21.6 1 5.6 3.8 8.4 7.5 9.4-1-6.6 1.9-12.2 6.6-16 7.5 7.5 16 15 16 28.2 0 11.7-8.8 20.5-20.8 20.5Z"/><circle cx="51" cy="81" r="5.2" fill="#2A1208"/><circle cx="69" cy="81" r="5.2" fill="#2A1208"/><circle cx="52.8" cy="79" r="1.9" fill="#fff"/><circle cx="70.8" cy="79" r="1.9" fill="#fff"/><ellipse cx="46.5" cy="89" rx="4.2" ry="2.6" fill="#FF7A4D" opacity=".55"/><ellipse cx="73.5" cy="89" rx="4.2" ry="2.6" fill="#FF7A4D" opacity=".55"/><path d="M55.5 90q4.5 4.5 9 0" fill="none" stroke="#7A2508" stroke-width="2.6" stroke-linecap="round"/></svg><span>Pyre</span></a></nav>
+  <span class="spacer"></span>
+  <a class="btn ghost sm hide-m" href="#pricing">Pricing</a>
+  <a class="btn primary sm shine" href="https://github.com/0xSyfer/Sniff" target="_blank" rel="noopener noreferrer">Get it free<span class="a">→</span></a>
+</header>
+
+<main>
+  <section class="ah">
+    <span class="eyebrow"><svg class="mascot" aria-hidden="true" focusable="false" viewBox="5 6 110 110" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="sf1zw4e-21" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B07448"/><stop offset="1" stop-color="#7E4B2C"/></linearGradient>
+<linearGradient id="sf1zw4f-21" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBEBD6"/><stop offset="1" stop-color="#F1D6B4"/></linearGradient>
+<radialGradient id="sf1zw4n-21" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#3A3350"/><stop offset="1" stop-color="#14111F"/></radialGradient>
+<radialGradient id="sf1zw4g-21" cx="50%" cy="55%" r="50%"><stop offset="0" stop-color="#7C5CFF" stop-opacity=".22"/><stop offset="1" stop-color="#7C5CFF" stop-opacity="0"/></radialGradient>
+</defs>
+
+<g>
+<path d="M33 34C15 36 7 58 11 80c2 11 13 14 18 5 6-11 9-29 13-42z" fill="url(#sf1zw4e-21)"/>
+<path d="M87 34c18 2 26 24 22 46-2 11-13 14-18 5-6-11-9-29-13-42z" fill="url(#sf1zw4e-21)"/>
+<path d="M60 22c21 0 34 15 34 37 0 24-15 41-34 41S26 83 26 59c0-22 13-37 34-37z" fill="url(#sf1zw4f-21)"/>
+<path d="M36 36c6-9 14-14 24-14s18 5 24 14c-6 7-14 10-24 10s-18-3-24-10z" fill="#C98B5B"/>
+<path d="M60 24c-3 8-4 20-3 34h6c1-14 0-26-3-34z" fill="#FFF8EE"/>
+<ellipse cx="73.5" cy="58" rx="10" ry="9" fill="#C98B5B"/>
+<g><g><circle cx="46.5" cy="58.5" r="5" fill="#14111F"/><circle cx="73.5" cy="58.5" r="5" fill="#14111F"/><circle cx="48.4" cy="56.8" r="1.8" fill="#fff"/><circle cx="75.4" cy="56.8" r="1.8" fill="#fff"/></g></g>
+<ellipse cx="38" cy="71" rx="5" ry="3" fill="#FF9BB0" opacity=".5"/><ellipse cx="82" cy="71" rx="5" ry="3" fill="#FF9BB0" opacity=".5"/>
+<ellipse cx="60" cy="79" rx="19" ry="14" fill="#FFF8EE"/>
+<path d="M60 76v4M53 81q7 6 14 0" fill="none" stroke="#14111F" stroke-width="2.4" stroke-linecap="round"/>
+<g><path d="M60 64c6 0 10 2 10 6s-5 7-10 7-10-3-10-7 4-6 10-6z" fill="url(#sf1zw4n-21)"/><ellipse cx="57" cy="66.5" rx="3" ry="1.5" fill="#fff" opacity=".7"/></g>
+</g>
+</svg>Chrome extension for X · truth score</span>
+    <h1>Who’s real on X? <em>Sniff knows.</em></h1>
+    <p class="sub">A score from 1 to 100 next to every profile picture on X. Click it for the audit: how much of the audience is real, a fair price per post, and whether to book them.</p>
+    <div class="cta">
+      <a class="btn primary brand buzz shine" href="https://github.com/0xSyfer/Sniff" target="_blank" rel="noopener noreferrer">Get it free <span class="a">→</span></a>
+      <a class="btn ghost" href="#pricing">See Pro <span class="a">↓</span></a>
+    </div>
+    <ul class="trust"><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Every figure traced to a check</li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>No login, nothing leaves your browser</li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Estimates from public signals</li></ul>
+    <p class="soon">Coming soon to the Chrome Web Store. Developers can load it from GitHub today.</p>
+  </section>
+
+  <div class="stage" data-reveal><div class="glow"></div><div class="m-scene sf"><div class="m-win "><div class="m-top"><i></i><i></i><i></i><span class="m-url">x.com/home</span></div><div class="m-body"><div class="m-post"><span class="m-av a2">AR<span class="m-sb legit">92</span></span><div class="m-pc"><div class="m-ph"><b>Ana Reyes</b><span>@anareyes · 1h</span></div><p>wrote up everything we learned shipping to 10k users. thread ↓</p></div></div><div class="m-post"><span class="m-av a3">GG<span class="m-sb fake">28</span></span><div class="m-pc"><div class="m-ph"><b>Growth Guru</b><span>@growthguru · 1h</span></div><p>🚀 10X YOUR FOLLOWERS IN 7 DAYS. link in bio. DM “GROW” 🚀</p></div></div><div class="m-post"><span class="m-av a5">NM<span class="m-sb real">71</span></span><div class="m-pc"><div class="m-ph"><b>Nico M</b><span>@nicom · 1h</span></div><p>hot take: most launches fail on distribution, not product</p></div></div></div></div><div class="m-audit"><div class="m-ah"><span class="m-av a3">GG</span><div><b>Growth Guru</b><small>@growthguru · 15.2K followers</small></div></div>
+  <div class="m-hero2"><div class="m-big"><b>28</b><small>/100</small></div><div><span class="m-verd fake">Mostly fake</span><span class="m-book no"><i></i>Don’t book</span></div></div>
+  <div class="m-price"><span>Fair price per post</span><b>$12–$25</b></div>
+  <div class="m-aud"><span class="r w22"></span><span class="g w31"></span><span class="f w47"></span></div>
+  <div class="m-lg"><span><i class="r"></i>Real 22%</span><span><i class="g"></i>Inactive 31%</span><span><i class="f"></i>Fake 47% <em>± 5%</em></span></div></div></div></div>
+
+  <section class="stats"><div data-reveal><b>8</b><span>checks behind every score</span></div><div data-reveal><b>300</b><span>followers picked at random, with a margin of error</span></div><div data-reveal><b>21 days</b><span>later, Sniff checks which flagged accounts X suspended</span></div><div data-reveal><b>$</b><span>a fair price per post, by niche</span></div></section>
+
+  <section class="pain" data-reveal>
+    <div class="pain-l"><span class="kicker">The problem</span><h2>Follower counts lie, and paying for them hurts.</h2></div>
+    <ul class="pain-r"><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg><span>Bought followers, bought likes and reply rings make big numbers cheap.</span></li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg><span>Projects pay KOLs by follower count, then see no one convert.</span></li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg><span>Checking an account by hand takes an hour, and you still guess.</span></li></ul>
+    <p class="pain-fix"><svg class="mascot" aria-hidden="true" focusable="false" viewBox="5 6 110 110" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="sf1zw4e-22" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B07448"/><stop offset="1" stop-color="#7E4B2C"/></linearGradient>
+<linearGradient id="sf1zw4f-22" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBEBD6"/><stop offset="1" stop-color="#F1D6B4"/></linearGradient>
+<radialGradient id="sf1zw4n-22" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#3A3350"/><stop offset="1" stop-color="#14111F"/></radialGradient>
+<radialGradient id="sf1zw4g-22" cx="50%" cy="55%" r="50%"><stop offset="0" stop-color="#7C5CFF" stop-opacity=".22"/><stop offset="1" stop-color="#7C5CFF" stop-opacity="0"/></radialGradient>
+</defs>
+
+<g>
+<path d="M33 34C15 36 7 58 11 80c2 11 13 14 18 5 6-11 9-29 13-42z" fill="url(#sf1zw4e-22)"/>
+<path d="M87 34c18 2 26 24 22 46-2 11-13 14-18 5-6-11-9-29-13-42z" fill="url(#sf1zw4e-22)"/>
+<path d="M60 22c21 0 34 15 34 37 0 24-15 41-34 41S26 83 26 59c0-22 13-37 34-37z" fill="url(#sf1zw4f-22)"/>
+<path d="M36 36c6-9 14-14 24-14s18 5 24 14c-6 7-14 10-24 10s-18-3-24-10z" fill="#C98B5B"/>
+<path d="M60 24c-3 8-4 20-3 34h6c1-14 0-26-3-34z" fill="#FFF8EE"/>
+<ellipse cx="73.5" cy="58" rx="10" ry="9" fill="#C98B5B"/>
+<g><g><circle cx="46.5" cy="58.5" r="5" fill="#14111F"/><circle cx="73.5" cy="58.5" r="5" fill="#14111F"/><circle cx="48.4" cy="56.8" r="1.8" fill="#fff"/><circle cx="75.4" cy="56.8" r="1.8" fill="#fff"/></g></g>
+<ellipse cx="38" cy="71" rx="5" ry="3" fill="#FF9BB0" opacity=".5"/><ellipse cx="82" cy="71" rx="5" ry="3" fill="#FF9BB0" opacity=".5"/>
+<ellipse cx="60" cy="79" rx="19" ry="14" fill="#FFF8EE"/>
+<path d="M60 76v4M53 81q7 6 14 0" fill="none" stroke="#14111F" stroke-width="2.4" stroke-linecap="round"/>
+<g><path d="M60 64c6 0 10 2 10 6s-5 7-10 7-10-3-10-7 4-6 10-6z" fill="url(#sf1zw4n-22)"/><ellipse cx="57" cy="66.5" rx="3" ry="1.5" fill="#fff" opacity=".7"/></g>
+</g>
+</svg><span>Sniff does the hour of checking in seconds, and shows its work.</span></p>
+  </section>
+
+  <section class="sec" id="features">
+    <div class="sh"><span class="kicker">What Sniff does</span><h2>Eight checks. <em>One honest score.</em></h2></div>
+    <div class="feats"><article class="feat" data-reveal><span class="fi"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><h3>A score on every avatar</h3><p>Scroll X as usual: each profile picture gets its truth score, from Legit green to Bot red.</p></article><article class="feat" data-reveal><span class="fi"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V4M4 20h16"/><path d="M8 16v-4M12 16V8M16 16v-6M20 16v-9"/></svg></span><h3>The 8-check audit</h3><p>Posting rhythm, real reach, engagement, replies vs likes, who replies, views pattern, newest followers, ad load.</p></article><article class="feat" data-reveal><span class="fi"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8L3 12Z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg></span><h3>A fair price per post</h3><p>From real followers and real views, times a niche factor. Then a verdict: book, negotiate or don’t book.</p></article><article class="feat" data-reveal><span class="fi"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></span><h3>Proof you can click</h3><p>Follower farms, batches of empty accounts created the same days, fakes delivered in a row, reply rings: with the @handles.</p></article><article class="feat" data-reveal><span class="fi"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9v.01M15 15v.01M15 9v.01M9 15v.01M12 12v.01"/></svg></span><h3>Random sample, honest margin</h3><p>300 followers picked at random among the latest 15,000: “Fake 12% ± 4%”, not a guess.</p></article><article class="feat" data-reveal><span class="fi"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5h4"/></svg></span><h3>X’s own verdict</h3><p>Three weeks later, Sniff checks the accounts it flagged again. The ones X suspended confirm it.</p></article></div>
+  </section>
+
+  <section class="sec show">
+    <div class="sh"><span class="kicker">See it work</span><h2>Before you pay a KOL, sniff them.</h2><p>The audit tells you how much of the audience is real, what a post is worth, and why. Every number comes from a check you can read, and the proof links to real accounts.</p></div>
+    <div class="stage" data-reveal><div class="glow"></div><div class="m-scene sf solo"><div class="m-audit wide"><div class="m-ah"><span class="m-av a3">GG</span><div><b>Growth Guru</b><small>@growthguru · 15.2K followers</small></div><svg class="mascot" aria-hidden="true" focusable="false" viewBox="5 6 110 110" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="sf1zw4e-23" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B07448"/><stop offset="1" stop-color="#7E4B2C"/></linearGradient>
+<linearGradient id="sf1zw4f-23" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBEBD6"/><stop offset="1" stop-color="#F1D6B4"/></linearGradient>
+<radialGradient id="sf1zw4n-23" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#3A3350"/><stop offset="1" stop-color="#14111F"/></radialGradient>
+<radialGradient id="sf1zw4g-23" cx="50%" cy="55%" r="50%"><stop offset="0" stop-color="#7C5CFF" stop-opacity=".22"/><stop offset="1" stop-color="#7C5CFF" stop-opacity="0"/></radialGradient>
+</defs>
+
+<g>
+<path d="M33 34C15 36 7 58 11 80c2 11 13 14 18 5 6-11 9-29 13-42z" fill="url(#sf1zw4e-23)"/>
+<path d="M87 34c18 2 26 24 22 46-2 11-13 14-18 5-6-11-9-29-13-42z" fill="url(#sf1zw4e-23)"/>
+<path d="M60 22c21 0 34 15 34 37 0 24-15 41-34 41S26 83 26 59c0-22 13-37 34-37z" fill="url(#sf1zw4f-23)"/>
+<path d="M36 36c6-9 14-14 24-14s18 5 24 14c-6 7-14 10-24 10s-18-3-24-10z" fill="#C98B5B"/>
+<path d="M60 24c-3 8-4 20-3 34h6c1-14 0-26-3-34z" fill="#FFF8EE"/>
+<ellipse cx="73.5" cy="58" rx="10" ry="9" fill="#C98B5B"/>
+<g><g><circle cx="46.5" cy="58.5" r="5" fill="#14111F"/><circle cx="73.5" cy="58.5" r="5" fill="#14111F"/><circle cx="48.4" cy="56.8" r="1.8" fill="#fff"/><circle cx="75.4" cy="56.8" r="1.8" fill="#fff"/></g></g>
+<ellipse cx="38" cy="71" rx="5" ry="3" fill="#FF9BB0" opacity=".5"/><ellipse cx="82" cy="71" rx="5" ry="3" fill="#FF9BB0" opacity=".5"/>
+<ellipse cx="60" cy="79" rx="19" ry="14" fill="#FFF8EE"/>
+<path d="M60 76v4M53 81q7 6 14 0" fill="none" stroke="#14111F" stroke-width="2.4" stroke-linecap="round"/>
+<g><path d="M60 64c6 0 10 2 10 6s-5 7-10 7-10-3-10-7 4-6 10-6z" fill="url(#sf1zw4n-23)"/><ellipse cx="57" cy="66.5" rx="3" ry="1.5" fill="#fff" opacity=".7"/></g>
+</g>
+</svg></div>
+  <div class="m-hero2"><div class="m-big"><b>28</b><small>/100</small></div><div><span class="m-verd fake">Mostly fake</span><span class="m-book no"><i></i>Don’t book</span></div></div>
+  <ul class="m-checks"><li class="bad"><b>Posting rhythm</b><em>Red flag</em><small>170 posts a day since 2023, no quiet hours</small></li><li class="watch"><b>Real reach per post</b><em>Watch</em><small>Views are 0.4% of followers (healthy: ~4.6%)</small></li><li class="bad"><b>Engagement rate</b><em>Red flag</em><small>0.08% of views (X norm: ~1%)</small></li><li class="bad"><b>Who replies</b><em>Red flag</em><small>The same 6 accounts under every post</small></li><li class="watch"><b>Newest followers</b><em>Watch</em><small>41% fake among the newest 200</small></li></ul>
+  <div class="m-proof"><b>The proof</b><p>A follower farm: 14 of the 16 suspicious followers checked all follow the same 212 accounts, which normal followers don’t.</p><p class="hs">@jiolkm88213 @wwq_2291 @kp_bot77 @nnzz102</p></div></div></div></div>
+  </section>
+
+  <section class="sec">
+    <div class="sh"><span class="kicker">How it works</span><h2>Up and running <em>in three steps.</em></h2></div>
+    <ol class="how"><li data-reveal><span class="num">01</span><b>Add Sniff to Chrome</b><p>Open X: scores appear on profile pictures as you scroll.</p></li><li data-reveal><span class="num">02</span><b>Click a score</b><p>The card shows the verdict, the real audience and the checks behind it.</p></li><li data-reveal><span class="num">03</span><b>Deep sniff</b><p>One click reads posts, repliers and followers for the full audit, before you pay anyone.</p></li></ol>
+  </section>
+
+  <section class="sec pricing" id="pricing" data-plan="monthly">
+    <div class="sh"><span class="kicker">Pricing</span><h2>Start free. <em>Go Pro when it pays.</em></h2></div>
+    <div class="plans" role="group" aria-label="Billing">
+      <button type="button" data-set-plan="monthly" aria-pressed="true">Monthly</button>
+      <button type="button" data-set-plan="lifetime" aria-pressed="false">Lifetime <em>pay once</em></button>
+    </div>
+    <div class="tiers">
+      <div class="tier free" data-reveal>
+        <span class="tn">Free</span>
+        <div class="price"><b>$0</b><small>forever</small></div>
+        <p class="pnote">No card, no account, no time limit.</p>
+        <ul class="ticks"><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>A truth score on every profile picture</span></li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>The quick audit: 6 checks</span></li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>3 deep sniffs a day</span></li></ul>
+        <a class="btn ghost" href="https://github.com/0xSyfer/Sniff" target="_blank" rel="noopener noreferrer">Get it free <span class="a">→</span></a>
+      </div>
+      <div class="tier pro" data-reveal>
+        <span class="tn"><svg class="mascot" aria-hidden="true" focusable="false" viewBox="5 6 110 110" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="sf1zw4e-24" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B07448"/><stop offset="1" stop-color="#7E4B2C"/></linearGradient>
+<linearGradient id="sf1zw4f-24" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBEBD6"/><stop offset="1" stop-color="#F1D6B4"/></linearGradient>
+<radialGradient id="sf1zw4n-24" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#3A3350"/><stop offset="1" stop-color="#14111F"/></radialGradient>
+<radialGradient id="sf1zw4g-24" cx="50%" cy="55%" r="50%"><stop offset="0" stop-color="#7C5CFF" stop-opacity=".22"/><stop offset="1" stop-color="#7C5CFF" stop-opacity="0"/></radialGradient>
+</defs>
+
+<g>
+<path d="M33 34C15 36 7 58 11 80c2 11 13 14 18 5 6-11 9-29 13-42z" fill="url(#sf1zw4e-24)"/>
+<path d="M87 34c18 2 26 24 22 46-2 11-13 14-18 5-6-11-9-29-13-42z" fill="url(#sf1zw4e-24)"/>
+<path d="M60 22c21 0 34 15 34 37 0 24-15 41-34 41S26 83 26 59c0-22 13-37 34-37z" fill="url(#sf1zw4f-24)"/>
+<path d="M36 36c6-9 14-14 24-14s18 5 24 14c-6 7-14 10-24 10s-18-3-24-10z" fill="#C98B5B"/>
+<path d="M60 24c-3 8-4 20-3 34h6c1-14 0-26-3-34z" fill="#FFF8EE"/>
+<ellipse cx="73.5" cy="58" rx="10" ry="9" fill="#C98B5B"/>
+<g><g><circle cx="46.5" cy="58.5" r="5" fill="#14111F"/><circle cx="73.5" cy="58.5" r="5" fill="#14111F"/><circle cx="48.4" cy="56.8" r="1.8" fill="#fff"/><circle cx="75.4" cy="56.8" r="1.8" fill="#fff"/></g></g>
+<ellipse cx="38" cy="71" rx="5" ry="3" fill="#FF9BB0" opacity=".5"/><ellipse cx="82" cy="71" rx="5" ry="3" fill="#FF9BB0" opacity=".5"/>
+<ellipse cx="60" cy="79" rx="19" ry="14" fill="#FFF8EE"/>
+<path d="M60 76v4M53 81q7 6 14 0" fill="none" stroke="#14111F" stroke-width="2.4" stroke-linecap="round"/>
+<g><path d="M60 64c6 0 10 2 10 6s-5 7-10 7-10-3-10-7 4-6 10-6z" fill="url(#sf1zw4n-24)"/><ellipse cx="57" cy="66.5" rx="3" ry="1.5" fill="#fff" opacity=".7"/></g>
+</g>
+</svg>Sniff Pro <i>No limits</i></span>
+        <div class="price"><span class="pm"><b>$6</b><small>/ month</small></span><span class="pl"><b>$39</b><small>once</small></span></div>
+        <p class="pnote"><span class="pm">About $0.20 a day. Cancel anytime.</span><span class="pl">Yours for good. Pays for itself in 7 months.</span></p>
+        <p class="plus">Everything in Free, plus:</p>
+        <ul class="ticks"><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Unlimited deep sniffs</span></li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Fair price per post and Book / Don't book</span></li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>The proof: farms, batches, reply rings</span></li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Suspension recheck after 21 days</span></li></ul>
+        <a class="btn invert brand shine" href="#pricing" data-soon>Get Sniff Pro <span class="a">→</span></a>
+        <p class="secure"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Secure checkout by Stripe. Your key shows up right after payment.</p>
+      </div>
+    </div>
+    <a class="suite-band" href="../apps/#suite" data-reveal>
+      <span class="sb-m"><svg class="mascot" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="8 1 104 104">
+<defs>
+<linearGradient id="b-25" x1=".15" y1=".05" x2=".85" y2="1"><stop offset="0" stop-color="#7FFBD9"/><stop offset=".45" stop-color="#7AA8FF"/><stop offset="1" stop-color="#D98BFF"/></linearGradient>
+<radialGradient id="s-25" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff" stop-opacity=".8"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+<linearGradient id="c1-25" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#3DF5B5"/><stop offset="1" stop-color="#3DF5B5" stop-opacity=".35"/></linearGradient>
+<linearGradient id="c2-25" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#3CC8FF"/><stop offset="1" stop-color="#3CC8FF" stop-opacity=".35"/></linearGradient>
+<linearGradient id="c3-25" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#B48CFF"/><stop offset="1" stop-color="#F27CF0" stop-opacity=".4"/></linearGradient>
+</defs>
+<path d="M40 42c-9-6-13-15-11-24 4 8 10 12 17 17z" fill="url(#c1-25)"/>
+<path d="M46 36C38 25 41 13 49 6c-1 10 5 17 4 28z" fill="url(#c1-25)"/>
+<path d="M56 31c-3-13 4-24 15-29-5 10-1 19-6 29z" fill="url(#c2-25)"/>
+<path d="M67 35c5-10 13-15 23-15-6 6-9 12-14 19z" fill="url(#c3-25)"/>
+<path d="M60 28c23 0 38 17 38 39s-16 37-38 37-38-15-38-37 15-39 38-39z" fill="url(#b-25)"/>
+<ellipse cx="46" cy="47" rx="16" ry="9" fill="url(#s-25)" transform="rotate(-24 46 47)"/>
+<ellipse cx="47" cy="68" rx="7" ry="9" fill="#141632"/><ellipse cx="73" cy="68" rx="7" ry="9" fill="#141632"/>
+<circle cx="49.6" cy="64.4" r="2.7" fill="#fff"/><circle cx="75.6" cy="64.4" r="2.7" fill="#fff"/>
+<ellipse cx="37" cy="80" rx="6" ry="3.6" fill="#FF6FB5" opacity=".55"/><ellipse cx="83" cy="80" rx="6" ry="3.6" fill="#FF6FB5" opacity=".55"/>
+<path d="M55 81q5 5 10 0" fill="none" stroke="#141632" stroke-width="2.8" stroke-linecap="round"/>
+</svg><svg class="mascot" aria-hidden="true" focusable="false" viewBox="8 4 104 104" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="fk1z94b-26" x1=".25" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="#FFE27A"/><stop offset=".55" stop-color="#FFC233"/><stop offset="1" stop-color="#F29A12"/></linearGradient>
+<linearGradient id="fk1z94w-26" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFB21A"/><stop offset="1" stop-color="#E07F0A"/></linearGradient>
+<radialGradient id="fk1z94g-26" cx="50%" cy="58%" r="50%"><stop offset="0" stop-color="#FFC233" stop-opacity=".3"/><stop offset="1" stop-color="#FFC233" stop-opacity="0"/></radialGradient>
+</defs>
+
+<g>
+<path d="M58 22c-2-8 2-13 8-14-3 4-2 8 0 11 2-5 7-7 11-6-5 3-7 7-7 11z" fill="#F29A12"/>
+<path d="M60 22c22 0 38 17 38 40 0 22-17 36-38 36S22 84 22 62c0-23 16-40 38-40z" fill="url(#fk1z94b-26)"/>
+<path d="M27 62c-9 2-14 10-12 19 8-1 15-6 18-13z" fill="url(#fk1z94w-26)"/>
+<path d="M93 62c9 2 14 10 12 19-8-1-15-6-18-13z" fill="url(#fk1z94w-26)"/>
+<ellipse cx="48" cy="40" rx="12" ry="6" fill="#fff" opacity=".35" transform="rotate(-18 48 40)"/>
+<path d="M60 70c11 0 19 6 19 14S71 97 60 97s-19-5-19-13 8-14 19-14z" fill="#FFF3C4" opacity=".75"/>
+<g><circle cx="47" cy="56" r="5.2" fill="#2A1A05"/><circle cx="73" cy="56" r="5.2" fill="#2A1A05"/><circle cx="48.8" cy="54.2" r="1.9" fill="#fff"/><circle cx="74.8" cy="54.2" r="1.9" fill="#fff"/></g>
+<ellipse cx="40" cy="67" rx="4.6" ry="2.8" fill="#FF8A5B" opacity=".55"/><ellipse cx="80" cy="67" rx="4.6" ry="2.8" fill="#FF8A5B" opacity=".55"/>
+<path d="M54 63h12l-6 7z" fill="#F07A0A" stroke="#C45E05" stroke-width="1.2" stroke-linejoin="round"/>
+</g>
+</svg><svg class="mascot" aria-hidden="true" focusable="false" viewBox="4 9 112 112" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="sn1cy9b-27" x1=".2" y1="0" x2=".8" y2="1"><stop offset="0" stop-color="#FF7A7F"/><stop offset=".5" stop-color="#FF3347"/><stop offset="1" stop-color="#D4183A"/></linearGradient>
+<linearGradient id="sn1cy9a-27" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF5A64"/><stop offset="1" stop-color="#E0213F"/></linearGradient>
+<radialGradient id="sn1cy9g-27" cx="50%" cy="60%" r="50%"><stop offset="0" stop-color="#FF3347" stop-opacity=".28"/><stop offset="1" stop-color="#FF3347" stop-opacity="0"/></radialGradient>
+</defs>
+
+<g>
+<g fill="none" stroke="#D4183A" stroke-width="4.2" stroke-linecap="round"><path d="M35 88l-11 8"/><path d="M40 94l-8 11"/><path d="M85 88l11 8"/><path d="M80 94l8 11"/></g>
+<g><path d="M33 73Q19 70 18 57" fill="none" stroke="url(#sn1cy9a-27)" stroke-width="7" stroke-linecap="round"/>
+<g><path d="M18 46L24.5 34.7A13 13 0 0 1 18 59Z" fill="url(#sn1cy9b-27)"/><path d="M18 46L18 59A13 13 0 0 1 11.5 34.7Z" fill="url(#sn1cy9b-27)"/></g></g>
+<g transform="translate(120 0) scale(-1 1)"><g><path d="M33 73Q19 70 18 57" fill="none" stroke="url(#sn1cy9a-27)" stroke-width="7" stroke-linecap="round"/>
+<g><path d="M18 46L24.5 34.7A13 13 0 0 1 18 59Z" fill="url(#sn1cy9b-27)"/><path d="M18 46L18 59A13 13 0 0 1 11.5 34.7Z" fill="url(#sn1cy9b-27)"/></g></g></g>
+<path d="M49 58L46 42M71 58L74 42" stroke="#E0213F" stroke-width="5" stroke-linecap="round"/>
+<ellipse cx="60" cy="76" rx="35" ry="25" fill="url(#sn1cy9b-27)"/>
+<ellipse cx="49" cy="65" rx="14" ry="5.5" fill="#fff" opacity=".3" transform="rotate(-12 49 65)"/>
+<g><circle cx="46" cy="36" r="10.5" fill="#fff" stroke="#E0213F" stroke-width="2.2"/><circle cx="74" cy="36" r="10.5" fill="#fff" stroke="#E0213F" stroke-width="2.2"/>
+<g><circle cx="47" cy="37" r="5.2" fill="#17111C"/><circle cx="75" cy="37" r="5.2" fill="#17111C"/><circle cx="48.8" cy="35" r="1.8" fill="#fff"/><circle cx="76.8" cy="35" r="1.8" fill="#fff"/></g></g>
+
+
+<ellipse cx="44" cy="82" rx="5" ry="3" fill="#FFC2CC" opacity=".75"/><ellipse cx="76" cy="82" rx="5" ry="3" fill="#FFC2CC" opacity=".75"/>
+<path d="M55 80q5 5 10 0" fill="none" stroke="#6E0B1F" stroke-width="2.6" stroke-linecap="round"/>
+</g>
+
+</svg><svg class="mascot" aria-hidden="true" focusable="false" viewBox="5 6 110 110" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="sf1zw4e-28" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B07448"/><stop offset="1" stop-color="#7E4B2C"/></linearGradient>
+<linearGradient id="sf1zw4f-28" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBEBD6"/><stop offset="1" stop-color="#F1D6B4"/></linearGradient>
+<radialGradient id="sf1zw4n-28" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#3A3350"/><stop offset="1" stop-color="#14111F"/></radialGradient>
+<radialGradient id="sf1zw4g-28" cx="50%" cy="55%" r="50%"><stop offset="0" stop-color="#7C5CFF" stop-opacity=".22"/><stop offset="1" stop-color="#7C5CFF" stop-opacity="0"/></radialGradient>
+</defs>
+
+<g>
+<path d="M33 34C15 36 7 58 11 80c2 11 13 14 18 5 6-11 9-29 13-42z" fill="url(#sf1zw4e-28)"/>
+<path d="M87 34c18 2 26 24 22 46-2 11-13 14-18 5-6-11-9-29-13-42z" fill="url(#sf1zw4e-28)"/>
+<path d="M60 22c21 0 34 15 34 37 0 24-15 41-34 41S26 83 26 59c0-22 13-37 34-37z" fill="url(#sf1zw4f-28)"/>
+<path d="M36 36c6-9 14-14 24-14s18 5 24 14c-6 7-14 10-24 10s-18-3-24-10z" fill="#C98B5B"/>
+<path d="M60 24c-3 8-4 20-3 34h6c1-14 0-26-3-34z" fill="#FFF8EE"/>
+<ellipse cx="73.5" cy="58" rx="10" ry="9" fill="#C98B5B"/>
+<g><g><circle cx="46.5" cy="58.5" r="5" fill="#14111F"/><circle cx="73.5" cy="58.5" r="5" fill="#14111F"/><circle cx="48.4" cy="56.8" r="1.8" fill="#fff"/><circle cx="75.4" cy="56.8" r="1.8" fill="#fff"/></g></g>
+<ellipse cx="38" cy="71" rx="5" ry="3" fill="#FF9BB0" opacity=".5"/><ellipse cx="82" cy="71" rx="5" ry="3" fill="#FF9BB0" opacity=".5"/>
+<ellipse cx="60" cy="79" rx="19" ry="14" fill="#FFF8EE"/>
+<path d="M60 76v4M53 81q7 6 14 0" fill="none" stroke="#14111F" stroke-width="2.4" stroke-linecap="round"/>
+<g><path d="M60 64c6 0 10 2 10 6s-5 7-10 7-10-3-10-7 4-6 10-6z" fill="url(#sf1zw4n-28)"/><ellipse cx="57" cy="66.5" rx="3" ry="1.5" fill="#fff" opacity=".7"/></g>
+</g>
+</svg><svg class="mascot" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="6 2 108 108"><defs><linearGradient id="pyb-29" x1=".3" y1="1" x2=".6" y2="0"><stop offset="0" stop-color="#E8380F"/><stop offset=".55" stop-color="#FF6A26"/><stop offset="1" stop-color="#FFA63A"/></linearGradient><linearGradient id="pyc-29" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#FFC94A"/><stop offset="1" stop-color="#FFF2BF"/></linearGradient></defs><path fill="url(#pyb-29)" d="M60 108C40.5 108 26 93.5 26 75c0-10 4-18 9-25-1-7-3-13-6-19 8 3 14 8 17 15 1-14 7-25 18-38 1 11 3 19 7 26 1 3 1 7 0 11 4-5 10-8 17-9-3 7-3 13-1 20 4 6 7 12 7 20C94 93.5 79.5 108 60 108Z"/><ellipse cx="53" cy="36" rx="3.6" ry="9" fill="#fff" opacity=".32" transform="rotate(24 53 36)"/><path fill="url(#pyc-29)" d="M60 101c-12 0-20.5-8.8-20.5-20.5 0-9.4 5.6-15.5 11.2-21.6 1 5.6 3.8 8.4 7.5 9.4-1-6.6 1.9-12.2 6.6-16 7.5 7.5 16 15 16 28.2 0 11.7-8.8 20.5-20.8 20.5Z"/><circle cx="51" cy="81" r="5.2" fill="#2A1208"/><circle cx="69" cy="81" r="5.2" fill="#2A1208"/><circle cx="52.8" cy="79" r="1.9" fill="#fff"/><circle cx="70.8" cy="79" r="1.9" fill="#fff"/><ellipse cx="46.5" cy="89" rx="4.2" ry="2.6" fill="#FF7A4D" opacity=".55"/><ellipse cx="73.5" cy="89" rx="4.2" ry="2.6" fill="#FF7A4D" opacity=".55"/><path d="M55.5 90q4.5 4.5 9 0" fill="none" stroke="#7A2508" stroke-width="2.6" stroke-linecap="round"/></svg></span>
+      <span class="sb-t"><b>Want all five? Get the Syfer Suite.</b><span>Every app, Pro, for <span class="pm">$24 a month</span><span class="pl">$199 once</span>. That’s <span class="pm">47</span><span class="pl">39</span>% off.</span></span>
+      <span class="sb-a">See the Suite <span class="a">→</span></span>
+    </a>
+  </section>
+
+  <section class="sec" id="faq">
+    <div class="sh"><span class="kicker">FAQ</span><h2>Questions, <em>answered.</em></h2></div>
+    <div class="faq"><details><summary>Is Sniff free?</summary><p>Yes. Scores on every avatar and the quick audit are free, plus 3 deep sniffs a day. Pro gives unlimited deep sniffs, the fair price and the book verdict, the proof, and the 21-day recheck.</p></details><details><summary>How accurate is it?</summary><p>Sniff shows estimates from public signals, each one traced to a check, with a margin of error when it samples. Treat it as a strong hint, not a verdict on a person.</p></details><details><summary>Will the account know I sniffed it?</summary><p>No. Sniff only reads what X already shows you, from your browser. Nobody is notified.</p></details><details><summary>Does it need my X password?</summary><p>No. It works in your own X tab and never asks for a login.</p></details><details><summary>Can I sniff my own account?</summary><p>Yes, and it’s a good idea before a brand does it for you.</p></details><details><summary>Can I cancel Pro?</summary><p>Anytime, from the link in your Stripe receipt. Lifetime is paid once and is yours for good.</p></details></div>
+  </section>
+
+  <section class="final" data-reveal>
+    <div class="final-m"><svg class="mascot" aria-hidden="true" focusable="false" viewBox="5 6 110 110" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="sf1zw4e-2a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B07448"/><stop offset="1" stop-color="#7E4B2C"/></linearGradient>
+<linearGradient id="sf1zw4f-2a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBEBD6"/><stop offset="1" stop-color="#F1D6B4"/></linearGradient>
+<radialGradient id="sf1zw4n-2a" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#3A3350"/><stop offset="1" stop-color="#14111F"/></radialGradient>
+<radialGradient id="sf1zw4g-2a" cx="50%" cy="55%" r="50%"><stop offset="0" stop-color="#7C5CFF" stop-opacity=".22"/><stop offset="1" stop-color="#7C5CFF" stop-opacity="0"/></radialGradient>
+</defs>
+
+<g>
+<path d="M33 34C15 36 7 58 11 80c2 11 13 14 18 5 6-11 9-29 13-42z" fill="url(#sf1zw4e-2a)"/>
+<path d="M87 34c18 2 26 24 22 46-2 11-13 14-18 5-6-11-9-29-13-42z" fill="url(#sf1zw4e-2a)"/>
+<path d="M60 22c21 0 34 15 34 37 0 24-15 41-34 41S26 83 26 59c0-22 13-37 34-37z" fill="url(#sf1zw4f-2a)"/>
+<path d="M36 36c6-9 14-14 24-14s18 5 24 14c-6 7-14 10-24 10s-18-3-24-10z" fill="#C98B5B"/>
+<path d="M60 24c-3 8-4 20-3 34h6c1-14 0-26-3-34z" fill="#FFF8EE"/>
+<ellipse cx="73.5" cy="58" rx="10" ry="9" fill="#C98B5B"/>
+<g><g><circle cx="46.5" cy="58.5" r="5" fill="#14111F"/><circle cx="73.5" cy="58.5" r="5" fill="#14111F"/><circle cx="48.4" cy="56.8" r="1.8" fill="#fff"/><circle cx="75.4" cy="56.8" r="1.8" fill="#fff"/></g></g>
+<ellipse cx="38" cy="71" rx="5" ry="3" fill="#FF9BB0" opacity=".5"/><ellipse cx="82" cy="71" rx="5" ry="3" fill="#FF9BB0" opacity=".5"/>
+<ellipse cx="60" cy="79" rx="19" ry="14" fill="#FFF8EE"/>
+<path d="M60 76v4M53 81q7 6 14 0" fill="none" stroke="#14111F" stroke-width="2.4" stroke-linecap="round"/>
+<g><path d="M60 64c6 0 10 2 10 6s-5 7-10 7-10-3-10-7 4-6 10-6z" fill="url(#sf1zw4n-2a)"/><ellipse cx="57" cy="66.5" rx="3" ry="1.5" fill="#fff" opacity=".7"/></g>
+</g>
+</svg></div>
+    <h2>Stop paying for bots.</h2>
+    <p>Free to start. Pro from $6 a month, or $39 once.</p>
+    <div class="cta">
+      <a class="btn invert ring shine" href="https://github.com/0xSyfer/Sniff" target="_blank" rel="noopener noreferrer">Get it free <span class="a">→</span></a>
+      <a class="btn line" href="#pricing">Compare plans</a>
+    </div>
+    <p class="note">Works in Chrome and other Chromium browsers on desktop.</p>
+  </section>
+
+  <section class="more">
+    <div class="shead"><h2>More from Syfer</h2><span class="ln"></span></div>
+    <div class="more-grid"><a class="mcard t-aurora" href="../aurora/"><svg class="mascot" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="8 1 104 104">
+<defs>
+<linearGradient id="b-2b" x1=".15" y1=".05" x2=".85" y2="1"><stop offset="0" stop-color="#7FFBD9"/><stop offset=".45" stop-color="#7AA8FF"/><stop offset="1" stop-color="#D98BFF"/></linearGradient>
+<radialGradient id="s-2b" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff" stop-opacity=".8"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+<linearGradient id="c1-2b" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#3DF5B5"/><stop offset="1" stop-color="#3DF5B5" stop-opacity=".35"/></linearGradient>
+<linearGradient id="c2-2b" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#3CC8FF"/><stop offset="1" stop-color="#3CC8FF" stop-opacity=".35"/></linearGradient>
+<linearGradient id="c3-2b" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#B48CFF"/><stop offset="1" stop-color="#F27CF0" stop-opacity=".4"/></linearGradient>
+</defs>
+<path d="M40 42c-9-6-13-15-11-24 4 8 10 12 17 17z" fill="url(#c1-2b)"/>
+<path d="M46 36C38 25 41 13 49 6c-1 10 5 17 4 28z" fill="url(#c1-2b)"/>
+<path d="M56 31c-3-13 4-24 15-29-5 10-1 19-6 29z" fill="url(#c2-2b)"/>
+<path d="M67 35c5-10 13-15 23-15-6 6-9 12-14 19z" fill="url(#c3-2b)"/>
+<path d="M60 28c23 0 38 17 38 39s-16 37-38 37-38-15-38-37 15-39 38-39z" fill="url(#b-2b)"/>
+<ellipse cx="46" cy="47" rx="16" ry="9" fill="url(#s-2b)" transform="rotate(-24 46 47)"/>
+<ellipse cx="47" cy="68" rx="7" ry="9" fill="#141632"/><ellipse cx="73" cy="68" rx="7" ry="9" fill="#141632"/>
+<circle cx="49.6" cy="64.4" r="2.7" fill="#fff"/><circle cx="75.6" cy="64.4" r="2.7" fill="#fff"/>
+<ellipse cx="37" cy="80" rx="6" ry="3.6" fill="#FF6FB5" opacity=".55"/><ellipse cx="83" cy="80" rx="6" ry="3.6" fill="#FF6FB5" opacity=".55"/>
+<path d="M55 81q5 5 10 0" fill="none" stroke="#141632" stroke-width="2.8" stroke-linecap="round"/>
+</svg><span class="t"><b>Aurora</b><span>Your X agent that replies like you.</span></span><span class="arr">→</span></a><a class="mcard t-flock" href="../flock/"><svg class="mascot" aria-hidden="true" focusable="false" viewBox="8 4 104 104" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="fk1z94b-2c" x1=".25" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="#FFE27A"/><stop offset=".55" stop-color="#FFC233"/><stop offset="1" stop-color="#F29A12"/></linearGradient>
+<linearGradient id="fk1z94w-2c" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFB21A"/><stop offset="1" stop-color="#E07F0A"/></linearGradient>
+<radialGradient id="fk1z94g-2c" cx="50%" cy="58%" r="50%"><stop offset="0" stop-color="#FFC233" stop-opacity=".3"/><stop offset="1" stop-color="#FFC233" stop-opacity="0"/></radialGradient>
+</defs>
+
+<g>
+<path d="M58 22c-2-8 2-13 8-14-3 4-2 8 0 11 2-5 7-7 11-6-5 3-7 7-7 11z" fill="#F29A12"/>
+<path d="M60 22c22 0 38 17 38 40 0 22-17 36-38 36S22 84 22 62c0-23 16-40 38-40z" fill="url(#fk1z94b-2c)"/>
+<path d="M27 62c-9 2-14 10-12 19 8-1 15-6 18-13z" fill="url(#fk1z94w-2c)"/>
+<path d="M93 62c9 2 14 10 12 19-8-1-15-6-18-13z" fill="url(#fk1z94w-2c)"/>
+<ellipse cx="48" cy="40" rx="12" ry="6" fill="#fff" opacity=".35" transform="rotate(-18 48 40)"/>
+<path d="M60 70c11 0 19 6 19 14S71 97 60 97s-19-5-19-13 8-14 19-14z" fill="#FFF3C4" opacity=".75"/>
+<g><circle cx="47" cy="56" r="5.2" fill="#2A1A05"/><circle cx="73" cy="56" r="5.2" fill="#2A1A05"/><circle cx="48.8" cy="54.2" r="1.9" fill="#fff"/><circle cx="74.8" cy="54.2" r="1.9" fill="#fff"/></g>
+<ellipse cx="40" cy="67" rx="4.6" ry="2.8" fill="#FF8A5B" opacity=".55"/><ellipse cx="80" cy="67" rx="4.6" ry="2.8" fill="#FF8A5B" opacity=".55"/>
+<path d="M54 63h12l-6 7z" fill="#F07A0A" stroke="#C45E05" stroke-width="1.2" stroke-linejoin="round"/>
+</g>
+</svg><span class="t"><b>Flock</b><span>Spot crypto cults before they trend.</span></span><span class="arr">→</span></a><a class="mcard t-snip" href="../snip/"><svg class="mascot" aria-hidden="true" focusable="false" viewBox="4 9 112 112" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="sn1cy9b-2d" x1=".2" y1="0" x2=".8" y2="1"><stop offset="0" stop-color="#FF7A7F"/><stop offset=".5" stop-color="#FF3347"/><stop offset="1" stop-color="#D4183A"/></linearGradient>
+<linearGradient id="sn1cy9a-2d" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF5A64"/><stop offset="1" stop-color="#E0213F"/></linearGradient>
+<radialGradient id="sn1cy9g-2d" cx="50%" cy="60%" r="50%"><stop offset="0" stop-color="#FF3347" stop-opacity=".28"/><stop offset="1" stop-color="#FF3347" stop-opacity="0"/></radialGradient>
+</defs>
+
+<g>
+<g fill="none" stroke="#D4183A" stroke-width="4.2" stroke-linecap="round"><path d="M35 88l-11 8"/><path d="M40 94l-8 11"/><path d="M85 88l11 8"/><path d="M80 94l8 11"/></g>
+<g><path d="M33 73Q19 70 18 57" fill="none" stroke="url(#sn1cy9a-2d)" stroke-width="7" stroke-linecap="round"/>
+<g><path d="M18 46L24.5 34.7A13 13 0 0 1 18 59Z" fill="url(#sn1cy9b-2d)"/><path d="M18 46L18 59A13 13 0 0 1 11.5 34.7Z" fill="url(#sn1cy9b-2d)"/></g></g>
+<g transform="translate(120 0) scale(-1 1)"><g><path d="M33 73Q19 70 18 57" fill="none" stroke="url(#sn1cy9a-2d)" stroke-width="7" stroke-linecap="round"/>
+<g><path d="M18 46L24.5 34.7A13 13 0 0 1 18 59Z" fill="url(#sn1cy9b-2d)"/><path d="M18 46L18 59A13 13 0 0 1 11.5 34.7Z" fill="url(#sn1cy9b-2d)"/></g></g></g>
+<path d="M49 58L46 42M71 58L74 42" stroke="#E0213F" stroke-width="5" stroke-linecap="round"/>
+<ellipse cx="60" cy="76" rx="35" ry="25" fill="url(#sn1cy9b-2d)"/>
+<ellipse cx="49" cy="65" rx="14" ry="5.5" fill="#fff" opacity=".3" transform="rotate(-12 49 65)"/>
+<g><circle cx="46" cy="36" r="10.5" fill="#fff" stroke="#E0213F" stroke-width="2.2"/><circle cx="74" cy="36" r="10.5" fill="#fff" stroke="#E0213F" stroke-width="2.2"/>
+<g><circle cx="47" cy="37" r="5.2" fill="#17111C"/><circle cx="75" cy="37" r="5.2" fill="#17111C"/><circle cx="48.8" cy="35" r="1.8" fill="#fff"/><circle cx="76.8" cy="35" r="1.8" fill="#fff"/></g></g>
+
+
+<ellipse cx="44" cy="82" rx="5" ry="3" fill="#FFC2CC" opacity=".75"/><ellipse cx="76" cy="82" rx="5" ry="3" fill="#FFC2CC" opacity=".75"/>
+<path d="M55 80q5 5 10 0" fill="none" stroke="#6E0B1F" stroke-width="2.6" stroke-linecap="round"/>
+</g>
+
+</svg><span class="t"><b>Snip</b><span>Unfollow the dead weight. Remove the fakes.</span></span><span class="arr">→</span></a><a class="mcard t-pyre" href="../pyre/"><svg class="mascot" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="6 2 108 108"><defs><linearGradient id="pyb-2e" x1=".3" y1="1" x2=".6" y2="0"><stop offset="0" stop-color="#E8380F"/><stop offset=".55" stop-color="#FF6A26"/><stop offset="1" stop-color="#FFA63A"/></linearGradient><linearGradient id="pyc-2e" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#FFC94A"/><stop offset="1" stop-color="#FFF2BF"/></linearGradient></defs><path fill="url(#pyb-2e)" d="M60 108C40.5 108 26 93.5 26 75c0-10 4-18 9-25-1-7-3-13-6-19 8 3 14 8 17 15 1-14 7-25 18-38 1 11 3 19 7 26 1 3 1 7 0 11 4-5 10-8 17-9-3 7-3 13-1 20 4 6 7 12 7 20C94 93.5 79.5 108 60 108Z"/><ellipse cx="53" cy="36" rx="3.6" ry="9" fill="#fff" opacity=".32" transform="rotate(24 53 36)"/><path fill="url(#pyc-2e)" d="M60 101c-12 0-20.5-8.8-20.5-20.5 0-9.4 5.6-15.5 11.2-21.6 1 5.6 3.8 8.4 7.5 9.4-1-6.6 1.9-12.2 6.6-16 7.5 7.5 16 15 16 28.2 0 11.7-8.8 20.5-20.8 20.5Z"/><circle cx="51" cy="81" r="5.2" fill="#2A1208"/><circle cx="69" cy="81" r="5.2" fill="#2A1208"/><circle cx="52.8" cy="79" r="1.9" fill="#fff"/><circle cx="70.8" cy="79" r="1.9" fill="#fff"/><ellipse cx="46.5" cy="89" rx="4.2" ry="2.6" fill="#FF7A4D" opacity=".55"/><ellipse cx="73.5" cy="89" rx="4.2" ry="2.6" fill="#FF7A4D" opacity=".55"/><path d="M55.5 90q4.5 4.5 9 0" fill="none" stroke="#7A2508" stroke-width="2.6" stroke-linecap="round"/></svg><span class="t"><b>Pyre</b><span>Burn the replies killing your reach.</span></span><span class="arr">→</span></a></div>
+    <p class="more-note">Every app is free to start. <a href="../apps/#suite">All five, Pro, from $24/month →</a></p>
+  </section>
+</main>
+
+<footer class="afoot">
+  <nav aria-label="More">
+    <a href="../apps/">All apps</a>
+    <a href="../apps/#suite">Syfer Suite</a>
+    <a href="../ai/">AI Cheat Code</a>
+    <a href="../apps/privacy/#sniff">Privacy</a>
+    <a href="../apps/terms/">Terms</a>
+    <a href="https://github.com/0xSyfer" target="_blank" rel="noopener noreferrer">GitHub</a>
+    <a href="https://x.com/0xSyfer" target="_blank" rel="noopener noreferrer">@0xSyfer</a>
+  </nav>
+  <p>© 2027 · SYFER · built in the trenches</p>
+  <p class="nx">Not affiliated with X Corp.</p>
+</footer>
+
+<div class="dock" id="dock"><span class="dock-t"><svg class="mascot" aria-hidden="true" focusable="false" viewBox="5 6 110 110" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="sf1zw4e-2f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B07448"/><stop offset="1" stop-color="#7E4B2C"/></linearGradient>
+<linearGradient id="sf1zw4f-2f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBEBD6"/><stop offset="1" stop-color="#F1D6B4"/></linearGradient>
+<radialGradient id="sf1zw4n-2f" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#3A3350"/><stop offset="1" stop-color="#14111F"/></radialGradient>
+<radialGradient id="sf1zw4g-2f" cx="50%" cy="55%" r="50%"><stop offset="0" stop-color="#7C5CFF" stop-opacity=".22"/><stop offset="1" stop-color="#7C5CFF" stop-opacity="0"/></radialGradient>
+</defs>
+
+<g>
+<path d="M33 34C15 36 7 58 11 80c2 11 13 14 18 5 6-11 9-29 13-42z" fill="url(#sf1zw4e-2f)"/>
+<path d="M87 34c18 2 26 24 22 46-2 11-13 14-18 5-6-11-9-29-13-42z" fill="url(#sf1zw4e-2f)"/>
+<path d="M60 22c21 0 34 15 34 37 0 24-15 41-34 41S26 83 26 59c0-22 13-37 34-37z" fill="url(#sf1zw4f-2f)"/>
+<path d="M36 36c6-9 14-14 24-14s18 5 24 14c-6 7-14 10-24 10s-18-3-24-10z" fill="#C98B5B"/>
+<path d="M60 24c-3 8-4 20-3 34h6c1-14 0-26-3-34z" fill="#FFF8EE"/>
+<ellipse cx="73.5" cy="58" rx="10" ry="9" fill="#C98B5B"/>
+<g><g><circle cx="46.5" cy="58.5" r="5" fill="#14111F"/><circle cx="73.5" cy="58.5" r="5" fill="#14111F"/><circle cx="48.4" cy="56.8" r="1.8" fill="#fff"/><circle cx="75.4" cy="56.8" r="1.8" fill="#fff"/></g></g>
+<ellipse cx="38" cy="71" rx="5" ry="3" fill="#FF9BB0" opacity=".5"/><ellipse cx="82" cy="71" rx="5" ry="3" fill="#FF9BB0" opacity=".5"/>
+<ellipse cx="60" cy="79" rx="19" ry="14" fill="#FFF8EE"/>
+<path d="M60 76v4M53 81q7 6 14 0" fill="none" stroke="#14111F" stroke-width="2.4" stroke-linecap="round"/>
+<g><path d="M60 64c6 0 10 2 10 6s-5 7-10 7-10-3-10-7 4-6 10-6z" fill="url(#sf1zw4n-2f)"/><ellipse cx="57" cy="66.5" rx="3" ry="1.5" fill="#fff" opacity=".7"/></g>
+</g>
+</svg><b>Sniff</b><span>Free · Pro $6/mo</span></span><a class="btn primary sm" href="#pricing">See plans</a></div>
+</body>
+</html>

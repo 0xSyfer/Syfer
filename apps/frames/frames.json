@@ -1,0 +1,157 @@
+[
+  {
+    "name": "aurora-shot-1",
+    "w": 1280,
+    "h": 800
+  },
+  {
+    "name": "aurora-shot-2",
+    "w": 1280,
+    "h": 800
+  },
+  {
+    "name": "aurora-shot-3",
+    "w": 1280,
+    "h": 800
+  },
+  {
+    "name": "aurora-promo-small",
+    "w": 440,
+    "h": 280
+  },
+  {
+    "name": "aurora-promo-marquee",
+    "w": 1400,
+    "h": 560
+  },
+  {
+    "name": "aurora-og",
+    "w": 1200,
+    "h": 630
+  },
+  {
+    "name": "flock-shot-1",
+    "w": 1280,
+    "h": 800
+  },
+  {
+    "name": "flock-shot-2",
+    "w": 1280,
+    "h": 800
+  },
+  {
+    "name": "flock-shot-3",
+    "w": 1280,
+    "h": 800
+  },
+  {
+    "name": "flock-promo-small",
+    "w": 440,
+    "h": 280
+  },
+  {
+    "name": "flock-promo-marquee",
+    "w": 1400,
+    "h": 560
+  },
+  {
+    "name": "flock-og",
+    "w": 1200,
+    "h": 630
+  },
+  {
+    "name": "snip-shot-1",
+    "w": 1280,
+    "h": 800
+  },
+  {
+    "name": "snip-shot-2",
+    "w": 1280,
+    "h": 800
+  },
+  {
+    "name": "snip-shot-3",
+    "w": 1280,
+    "h": 800
+  },
+  {
+    "name": "snip-promo-small",
+    "w": 440,
+    "h": 280
+  },
+  {
+    "name": "snip-promo-marquee",
+    "w": 1400,
+    "h": 560
+  },
+  {
+    "name": "snip-og",
+    "w": 1200,
+    "h": 630
+  },
+  {
+    "name": "sniff-shot-1",
+    "w": 1280,
+    "h": 800
+  },
+  {
+    "name": "sniff-shot-2",
+    "w": 1280,
+    "h": 800
+  },
+  {
+    "name": "sniff-shot-3",
+    "w": 1280,
+    "h": 800
+  },
+  {
+    "name": "sniff-promo-small",
+    "w": 440,
+    "h": 280
+  },
+  {
+    "name": "sniff-promo-marquee",
+    "w": 1400,
+    "h": 560
+  },
+  {
+    "name": "sniff-og",
+    "w": 1200,
+    "h": 630
+  },
+  {
+    "name": "pyre-shot-1",
+    "w": 1280,
+    "h": 800
+  },
+  {
+    "name": "pyre-shot-2",
+    "w": 1280,
+    "h": 800
+  },
+  {
+    "name": "pyre-shot-3",
+    "w": 1280,
+    "h": 800
+  },
+  {
+    "name": "pyre-promo-small",
+    "w": 440,
+    "h": 280
+  },
+  {
+    "name": "pyre-promo-marquee",
+    "w": 1400,
+    "h": 560
+  },
+  {
+    "name": "pyre-og",
+    "w": 1200,
+    "h": 630
+  },
+  {
+    "name": "apps-og",
+    "w": 1200,
+    "h": 630
+  }
+]

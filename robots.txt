@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /apps/welcome/
+Disallow: /apps/frames/
+Disallow: /ai/welcome/
+Sitemap: https://syfer.fun/sitemap.xml

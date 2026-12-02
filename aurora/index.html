@@ -1,0 +1,546 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aurora: your X agent that replies like you</title>
+<meta name="description" content="Aurora is a Chrome extension that replies on X in your own voice, and likes, follows and reposts on autopilot. Free plan, Pro for unlimited.">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#ffffff">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; form-action 'none'; img-src 'self' data:; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self'; connect-src 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="canonical" href="https://syfer.fun/aurora/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Syfer">
+<meta property="og:url" content="https://syfer.fun/aurora/">
+<meta property="og:title" content="Aurora: your X agent that replies like you">
+<meta property="og:description" content="Aurora is a Chrome extension that replies on X in your own voice, and likes, follows and reposts on autopilot. Free plan, Pro for unlimited.">
+<meta property="og:image" content="https://syfer.fun/aurora/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Aurora: Your X agent that replies like you.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@0xSyfer">
+<meta name="twitter:title" content="Aurora: your X agent that replies like you">
+<meta name="twitter:description" content="Aurora is a Chrome extension that replies on X in your own voice, and likes, follows and reposts on autopilot. Free plan, Pro for unlimited.">
+<meta name="twitter:image" content="https://syfer.fun/aurora/og.png">
+<link rel="icon" href="../apps/mascots/aurora.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&family=Space+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="../styles.css?v=45e74bdf">
+<link rel="stylesheet" href="../apps/apps.css?v=afb0de2e">
+<script src="../apps/apps.js?v=00ecf7a2"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Aurora","description":"Aurora is a Chrome extension that replies on X in your own voice, and likes, follows and reposts on autopilot. Free plan, Pro for unlimited.","url":"https://syfer.fun/aurora/","applicationCategory":"BrowserApplication","operatingSystem":"Chrome","offers":[{"@type":"Offer","name":"Free","price":"0","priceCurrency":"USD"},{"@type":"Offer","name":"Aurora Pro, monthly","price":"12","priceCurrency":"USD"},{"@type":"Offer","name":"Aurora Pro, lifetime","price":"99","priceCurrency":"USD"}]}</script>
+</head>
+<body class="apps t-aurora">
+<header class="bar">
+  <a class="brand" href="../">SYFER</a>
+  <nav class="appnav" aria-label="Syfer apps"><a class="t-aurora" href="../aurora/" aria-current="page" title="Aurora"><svg class="mascot" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="8 1 104 104">
+<defs>
+<linearGradient id="b-1" x1=".15" y1=".05" x2=".85" y2="1"><stop offset="0" stop-color="#7FFBD9"/><stop offset=".45" stop-color="#7AA8FF"/><stop offset="1" stop-color="#D98BFF"/></linearGradient>
+<radialGradient id="s-1" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff" stop-opacity=".8"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+<linearGradient id="c1-1" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#3DF5B5"/><stop offset="1" stop-color="#3DF5B5" stop-opacity=".35"/></linearGradient>
+<linearGradient id="c2-1" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#3CC8FF"/><stop offset="1" stop-color="#3CC8FF" stop-opacity=".35"/></linearGradient>
+<linearGradient id="c3-1" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#B48CFF"/><stop offset="1" stop-color="#F27CF0" stop-opacity=".4"/></linearGradient>
+</defs>
+<path d="M40 42c-9-6-13-15-11-24 4 8 10 12 17 17z" fill="url(#c1-1)"/>
+<path d="M46 36C38 25 41 13 49 6c-1 10 5 17 4 28z" fill="url(#c1-1)"/>
+<path d="M56 31c-3-13 4-24 15-29-5 10-1 19-6 29z" fill="url(#c2-1)"/>
+<path d="M67 35c5-10 13-15 23-15-6 6-9 12-14 19z" fill="url(#c3-1)"/>
+<path d="M60 28c23 0 38 17 38 39s-16 37-38 37-38-15-38-37 15-39 38-39z" fill="url(#b-1)"/>
+<ellipse cx="46" cy="47" rx="16" ry="9" fill="url(#s-1)" transform="rotate(-24 46 47)"/>
+<ellipse cx="47" cy="68" rx="7" ry="9" fill="#141632"/><ellipse cx="73" cy="68" rx="7" ry="9" fill="#141632"/>
+<circle cx="49.6" cy="64.4" r="2.7" fill="#fff"/><circle cx="75.6" cy="64.4" r="2.7" fill="#fff"/>
+<ellipse cx="37" cy="80" rx="6" ry="3.6" fill="#FF6FB5" opacity=".55"/><ellipse cx="83" cy="80" rx="6" ry="3.6" fill="#FF6FB5" opacity=".55"/>
+<path d="M55 81q5 5 10 0" fill="none" stroke="#141632" stroke-width="2.8" stroke-linecap="round"/>
+</svg><span>Aurora</span></a><a class="t-flock" href="../flock/" title="Flock"><svg class="mascot" aria-hidden="true" focusable="false" viewBox="8 4 104 104" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="fk1z94b-2" x1=".25" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="#FFE27A"/><stop offset=".55" stop-color="#FFC233"/><stop offset="1" stop-color="#F29A12"/></linearGradient>
+<linearGradient id="fk1z94w-2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFB21A"/><stop offset="1" stop-color="#E07F0A"/></linearGradient>
+<radialGradient id="fk1z94g-2" cx="50%" cy="58%" r="50%"><stop offset="0" stop-color="#FFC233" stop-opacity=".3"/><stop offset="1" stop-color="#FFC233" stop-opacity="0"/></radialGradient>
+</defs>
+
+<g>
+<path d="M58 22c-2-8 2-13 8-14-3 4-2 8 0 11 2-5 7-7 11-6-5 3-7 7-7 11z" fill="#F29A12"/>
+<path d="M60 22c22 0 38 17 38 40 0 22-17 36-38 36S22 84 22 62c0-23 16-40 38-40z" fill="url(#fk1z94b-2)"/>
+<path d="M27 62c-9 2-14 10-12 19 8-1 15-6 18-13z" fill="url(#fk1z94w-2)"/>
+<path d="M93 62c9 2 14 10 12 19-8-1-15-6-18-13z" fill="url(#fk1z94w-2)"/>
+<ellipse cx="48" cy="40" rx="12" ry="6" fill="#fff" opacity=".35" transform="rotate(-18 48 40)"/>
+<path d="M60 70c11 0 19 6 19 14S71 97 60 97s-19-5-19-13 8-14 19-14z" fill="#FFF3C4" opacity=".75"/>
+<g><circle cx="47" cy="56" r="5.2" fill="#2A1A05"/><circle cx="73" cy="56" r="5.2" fill="#2A1A05"/><circle cx="48.8" cy="54.2" r="1.9" fill="#fff"/><circle cx="74.8" cy="54.2" r="1.9" fill="#fff"/></g>
+<ellipse cx="40" cy="67" rx="4.6" ry="2.8" fill="#FF8A5B" opacity=".55"/><ellipse cx="80" cy="67" rx="4.6" ry="2.8" fill="#FF8A5B" opacity=".55"/>
+<path d="M54 63h12l-6 7z" fill="#F07A0A" stroke="#C45E05" stroke-width="1.2" stroke-linejoin="round"/>
+</g>
+</svg><span>Flock</span></a><a class="t-snip" href="../snip/" title="Snip"><svg class="mascot" aria-hidden="true" focusable="false" viewBox="4 9 112 112" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="sn1cy9b-3" x1=".2" y1="0" x2=".8" y2="1"><stop offset="0" stop-color="#FF7A7F"/><stop offset=".5" stop-color="#FF3347"/><stop offset="1" stop-color="#D4183A"/></linearGradient>
+<linearGradient id="sn1cy9a-3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF5A64"/><stop offset="1" stop-color="#E0213F"/></linearGradient>
+<radialGradient id="sn1cy9g-3" cx="50%" cy="60%" r="50%"><stop offset="0" stop-color="#FF3347" stop-opacity=".28"/><stop offset="1" stop-color="#FF3347" stop-opacity="0"/></radialGradient>
+</defs>
+
+<g>
+<g fill="none" stroke="#D4183A" stroke-width="4.2" stroke-linecap="round"><path d="M35 88l-11 8"/><path d="M40 94l-8 11"/><path d="M85 88l11 8"/><path d="M80 94l8 11"/></g>
+<g><path d="M33 73Q19 70 18 57" fill="none" stroke="url(#sn1cy9a-3)" stroke-width="7" stroke-linecap="round"/>
+<g><path d="M18 46L24.5 34.7A13 13 0 0 1 18 59Z" fill="url(#sn1cy9b-3)"/><path d="M18 46L18 59A13 13 0 0 1 11.5 34.7Z" fill="url(#sn1cy9b-3)"/></g></g>
+<g transform="translate(120 0) scale(-1 1)"><g><path d="M33 73Q19 70 18 57" fill="none" stroke="url(#sn1cy9a-3)" stroke-width="7" stroke-linecap="round"/>
+<g><path d="M18 46L24.5 34.7A13 13 0 0 1 18 59Z" fill="url(#sn1cy9b-3)"/><path d="M18 46L18 59A13 13 0 0 1 11.5 34.7Z" fill="url(#sn1cy9b-3)"/></g></g></g>
+<path d="M49 58L46 42M71 58L74 42" stroke="#E0213F" stroke-width="5" stroke-linecap="round"/>
+<ellipse cx="60" cy="76" rx="35" ry="25" fill="url(#sn1cy9b-3)"/>
+<ellipse cx="49" cy="65" rx="14" ry="5.5" fill="#fff" opacity=".3" transform="rotate(-12 49 65)"/>
+<g><circle cx="46" cy="36" r="10.5" fill="#fff" stroke="#E0213F" stroke-width="2.2"/><circle cx="74" cy="36" r="10.5" fill="#fff" stroke="#E0213F" stroke-width="2.2"/>
+<g><circle cx="47" cy="37" r="5.2" fill="#17111C"/><circle cx="75" cy="37" r="5.2" fill="#17111C"/><circle cx="48.8" cy="35" r="1.8" fill="#fff"/><circle cx="76.8" cy="35" r="1.8" fill="#fff"/></g></g>
+
+
+<ellipse cx="44" cy="82" rx="5" ry="3" fill="#FFC2CC" opacity=".75"/><ellipse cx="76" cy="82" rx="5" ry="3" fill="#FFC2CC" opacity=".75"/>
+<path d="M55 80q5 5 10 0" fill="none" stroke="#6E0B1F" stroke-width="2.6" stroke-linecap="round"/>
+</g>
+
+</svg><span>Snip</span></a><a class="t-sniff" href="../sniff/" title="Sniff"><svg class="mascot" aria-hidden="true" focusable="false" viewBox="5 6 110 110" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="sf1zw4e-4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B07448"/><stop offset="1" stop-color="#7E4B2C"/></linearGradient>
+<linearGradient id="sf1zw4f-4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBEBD6"/><stop offset="1" stop-color="#F1D6B4"/></linearGradient>
+<radialGradient id="sf1zw4n-4" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#3A3350"/><stop offset="1" stop-color="#14111F"/></radialGradient>
+<radialGradient id="sf1zw4g-4" cx="50%" cy="55%" r="50%"><stop offset="0" stop-color="#7C5CFF" stop-opacity=".22"/><stop offset="1" stop-color="#7C5CFF" stop-opacity="0"/></radialGradient>
+</defs>
+
+<g>
+<path d="M33 34C15 36 7 58 11 80c2 11 13 14 18 5 6-11 9-29 13-42z" fill="url(#sf1zw4e-4)"/>
+<path d="M87 34c18 2 26 24 22 46-2 11-13 14-18 5-6-11-9-29-13-42z" fill="url(#sf1zw4e-4)"/>
+<path d="M60 22c21 0 34 15 34 37 0 24-15 41-34 41S26 83 26 59c0-22 13-37 34-37z" fill="url(#sf1zw4f-4)"/>
+<path d="M36 36c6-9 14-14 24-14s18 5 24 14c-6 7-14 10-24 10s-18-3-24-10z" fill="#C98B5B"/>
+<path d="M60 24c-3 8-4 20-3 34h6c1-14 0-26-3-34z" fill="#FFF8EE"/>
+<ellipse cx="73.5" cy="58" rx="10" ry="9" fill="#C98B5B"/>
+<g><g><circle cx="46.5" cy="58.5" r="5" fill="#14111F"/><circle cx="73.5" cy="58.5" r="5" fill="#14111F"/><circle cx="48.4" cy="56.8" r="1.8" fill="#fff"/><circle cx="75.4" cy="56.8" r="1.8" fill="#fff"/></g></g>
+<ellipse cx="38" cy="71" rx="5" ry="3" fill="#FF9BB0" opacity=".5"/><ellipse cx="82" cy="71" rx="5" ry="3" fill="#FF9BB0" opacity=".5"/>
+<ellipse cx="60" cy="79" rx="19" ry="14" fill="#FFF8EE"/>
+<path d="M60 76v4M53 81q7 6 14 0" fill="none" stroke="#14111F" stroke-width="2.4" stroke-linecap="round"/>
+<g><path d="M60 64c6 0 10 2 10 6s-5 7-10 7-10-3-10-7 4-6 10-6z" fill="url(#sf1zw4n-4)"/><ellipse cx="57" cy="66.5" rx="3" ry="1.5" fill="#fff" opacity=".7"/></g>
+</g>
+</svg><span>Sniff</span></a><a class="t-pyre" href="../pyre/" title="Pyre"><svg class="mascot" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="6 2 108 108"><defs><linearGradient id="pyb-5" x1=".3" y1="1" x2=".6" y2="0"><stop offset="0" stop-color="#E8380F"/><stop offset=".55" stop-color="#FF6A26"/><stop offset="1" stop-color="#FFA63A"/></linearGradient><linearGradient id="pyc-5" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#FFC94A"/><stop offset="1" stop-color="#FFF2BF"/></linearGradient></defs><path fill="url(#pyb-5)" d="M60 108C40.5 108 26 93.5 26 75c0-10 4-18 9-25-1-7-3-13-6-19 8 3 14 8 17 15 1-14 7-25 18-38 1 11 3 19 7 26 1 3 1 7 0 11 4-5 10-8 17-9-3 7-3 13-1 20 4 6 7 12 7 20C94 93.5 79.5 108 60 108Z"/><ellipse cx="53" cy="36" rx="3.6" ry="9" fill="#fff" opacity=".32" transform="rotate(24 53 36)"/><path fill="url(#pyc-5)" d="M60 101c-12 0-20.5-8.8-20.5-20.5 0-9.4 5.6-15.5 11.2-21.6 1 5.6 3.8 8.4 7.5 9.4-1-6.6 1.9-12.2 6.6-16 7.5 7.5 16 15 16 28.2 0 11.7-8.8 20.5-20.8 20.5Z"/><circle cx="51" cy="81" r="5.2" fill="#2A1208"/><circle cx="69" cy="81" r="5.2" fill="#2A1208"/><circle cx="52.8" cy="79" r="1.9" fill="#fff"/><circle cx="70.8" cy="79" r="1.9" fill="#fff"/><ellipse cx="46.5" cy="89" rx="4.2" ry="2.6" fill="#FF7A4D" opacity=".55"/><ellipse cx="73.5" cy="89" rx="4.2" ry="2.6" fill="#FF7A4D" opacity=".55"/><path d="M55.5 90q4.5 4.5 9 0" fill="none" stroke="#7A2508" stroke-width="2.6" stroke-linecap="round"/></svg><span>Pyre</span></a></nav>
+  <span class="spacer"></span>
+  <a class="btn ghost sm hide-m" href="#pricing">Pricing</a>
+  <a class="btn primary sm shine" href="https://github.com/0xSyfer/Aurora" target="_blank" rel="noopener noreferrer">Get it free<span class="a">→</span></a>
+</header>
+
+<main>
+  <section class="ah">
+    <span class="eyebrow"><svg class="mascot" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="8 1 104 104">
+<defs>
+<linearGradient id="b-6" x1=".15" y1=".05" x2=".85" y2="1"><stop offset="0" stop-color="#7FFBD9"/><stop offset=".45" stop-color="#7AA8FF"/><stop offset="1" stop-color="#D98BFF"/></linearGradient>
+<radialGradient id="s-6" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff" stop-opacity=".8"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+<linearGradient id="c1-6" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#3DF5B5"/><stop offset="1" stop-color="#3DF5B5" stop-opacity=".35"/></linearGradient>
+<linearGradient id="c2-6" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#3CC8FF"/><stop offset="1" stop-color="#3CC8FF" stop-opacity=".35"/></linearGradient>
+<linearGradient id="c3-6" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#B48CFF"/><stop offset="1" stop-color="#F27CF0" stop-opacity=".4"/></linearGradient>
+</defs>
+<path d="M40 42c-9-6-13-15-11-24 4 8 10 12 17 17z" fill="url(#c1-6)"/>
+<path d="M46 36C38 25 41 13 49 6c-1 10 5 17 4 28z" fill="url(#c1-6)"/>
+<path d="M56 31c-3-13 4-24 15-29-5 10-1 19-6 29z" fill="url(#c2-6)"/>
+<path d="M67 35c5-10 13-15 23-15-6 6-9 12-14 19z" fill="url(#c3-6)"/>
+<path d="M60 28c23 0 38 17 38 39s-16 37-38 37-38-15-38-37 15-39 38-39z" fill="url(#b-6)"/>
+<ellipse cx="46" cy="47" rx="16" ry="9" fill="url(#s-6)" transform="rotate(-24 46 47)"/>
+<ellipse cx="47" cy="68" rx="7" ry="9" fill="#141632"/><ellipse cx="73" cy="68" rx="7" ry="9" fill="#141632"/>
+<circle cx="49.6" cy="64.4" r="2.7" fill="#fff"/><circle cx="75.6" cy="64.4" r="2.7" fill="#fff"/>
+<ellipse cx="37" cy="80" rx="6" ry="3.6" fill="#FF6FB5" opacity=".55"/><ellipse cx="83" cy="80" rx="6" ry="3.6" fill="#FF6FB5" opacity=".55"/>
+<path d="M55 81q5 5 10 0" fill="none" stroke="#141632" stroke-width="2.8" stroke-linecap="round"/>
+</svg>Chrome extension for X · AI agent</span>
+    <h1>Grow on X while you live. <em>In your own voice.</em></h1>
+    <p class="sub">Aurora reads each post the way you see it, thinks like someone from the author’s circle, and replies in your style. Likes, follows and reposts run on autopilot, with a cursor you can watch.</p>
+    <div class="cta">
+      <a class="btn primary brand buzz shine" href="https://github.com/0xSyfer/Aurora" target="_blank" rel="noopener noreferrer">Get it free <span class="a">→</span></a>
+      <a class="btn ghost" href="#pricing">See Pro <span class="a">↓</span></a>
+    </div>
+    <ul class="trust"><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>No X password, ever</li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Your own AI key: about $0.40 per 1,000 replies</li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Stops by itself when X warns</li></ul>
+    <p class="soon">Coming soon to the Chrome Web Store. Developers can load it from GitHub today.</p>
+  </section>
+
+  <div class="stage" data-reveal><div class="glow"></div><div class="m-scene au"><div class="m-win "><div class="m-top"><i></i><i></i><i></i><span class="m-url">x.com/home</span></div><div class="m-body"><div class="m-post"><span class="m-av a1">MB</span><div class="m-pc"><div class="m-ph"><b>Maya Builds</b><span>@mayabuilds · 12m</span></div><p>shipped my first AI agent today. it booked 3 sales calls while I slept</p><div class="m-acts"><span><svg class="m-ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.7 7.1L4 20.5l1.4-4.8A8 8 0 1 1 21 12Z"/></svg>48</span><span><svg class="m-ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10l-2.5-2.5M17 17H7l2.5 2.5M17 7v4M7 17v-4"/></svg>31</span><span><svg class="m-ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg>214</span><span><svg class="m-ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4V3Z"/></svg></span></div></div></div><div class="m-compose"><span class="m-av a0">YO</span><div class="m-typed"><span>ok this is the dream lol. what did you build it with</span><i class="m-caret"></i></div><span class="m-aurora-btn"><svg class="mascot" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="8 1 104 104">
+<defs>
+<linearGradient id="b-7" x1=".15" y1=".05" x2=".85" y2="1"><stop offset="0" stop-color="#7FFBD9"/><stop offset=".45" stop-color="#7AA8FF"/><stop offset="1" stop-color="#D98BFF"/></linearGradient>
+<radialGradient id="s-7" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff" stop-opacity=".8"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+<linearGradient id="c1-7" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#3DF5B5"/><stop offset="1" stop-color="#3DF5B5" stop-opacity=".35"/></linearGradient>
+<linearGradient id="c2-7" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#3CC8FF"/><stop offset="1" stop-color="#3CC8FF" stop-opacity=".35"/></linearGradient>
+<linearGradient id="c3-7" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#B48CFF"/><stop offset="1" stop-color="#F27CF0" stop-opacity=".4"/></linearGradient>
+</defs>
+<path d="M40 42c-9-6-13-15-11-24 4 8 10 12 17 17z" fill="url(#c1-7)"/>
+<path d="M46 36C38 25 41 13 49 6c-1 10 5 17 4 28z" fill="url(#c1-7)"/>
+<path d="M56 31c-3-13 4-24 15-29-5 10-1 19-6 29z" fill="url(#c2-7)"/>
+<path d="M67 35c5-10 13-15 23-15-6 6-9 12-14 19z" fill="url(#c3-7)"/>
+<path d="M60 28c23 0 38 17 38 39s-16 37-38 37-38-15-38-37 15-39 38-39z" fill="url(#b-7)"/>
+<ellipse cx="46" cy="47" rx="16" ry="9" fill="url(#s-7)" transform="rotate(-24 46 47)"/>
+<ellipse cx="47" cy="68" rx="7" ry="9" fill="#141632"/><ellipse cx="73" cy="68" rx="7" ry="9" fill="#141632"/>
+<circle cx="49.6" cy="64.4" r="2.7" fill="#fff"/><circle cx="75.6" cy="64.4" r="2.7" fill="#fff"/>
+<ellipse cx="37" cy="80" rx="6" ry="3.6" fill="#FF6FB5" opacity=".55"/><ellipse cx="83" cy="80" rx="6" ry="3.6" fill="#FF6FB5" opacity=".55"/>
+<path d="M55 81q5 5 10 0" fill="none" stroke="#141632" stroke-width="2.8" stroke-linecap="round"/>
+</svg>Aurora</span></div><div class="m-post"><span class="m-av a2">DK</span><div class="m-pc"><div class="m-ph"><b>Dev Kim</b><span>@devkim · 25m</span><em class="m-chip ok">Aurora · done: like + reply</em></div><p>unpopular opinion: the best growth hack is still replying to people</p><div class="m-acts"><span><svg class="m-ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.7 7.1L4 20.5l1.4-4.8A8 8 0 1 1 21 12Z"/></svg>210</span><span><svg class="m-ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10l-2.5-2.5M17 17H7l2.5 2.5M17 7v4M7 17v-4"/></svg>96</span><span><svg class="m-ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg>1.2K</span><span><svg class="m-ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4V3Z"/></svg></span></div></div></div></div></div><div class="m-panel au"><div class="m-ph2"><svg class="mascot" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="8 1 104 104">
+<defs>
+<linearGradient id="b-8" x1=".15" y1=".05" x2=".85" y2="1"><stop offset="0" stop-color="#7FFBD9"/><stop offset=".45" stop-color="#7AA8FF"/><stop offset="1" stop-color="#D98BFF"/></linearGradient>
+<radialGradient id="s-8" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff" stop-opacity=".8"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+<linearGradient id="c1-8" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#3DF5B5"/><stop offset="1" stop-color="#3DF5B5" stop-opacity=".35"/></linearGradient>
+<linearGradient id="c2-8" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#3CC8FF"/><stop offset="1" stop-color="#3CC8FF" stop-opacity=".35"/></linearGradient>
+<linearGradient id="c3-8" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#B48CFF"/><stop offset="1" stop-color="#F27CF0" stop-opacity=".4"/></linearGradient>
+</defs>
+<path d="M40 42c-9-6-13-15-11-24 4 8 10 12 17 17z" fill="url(#c1-8)"/>
+<path d="M46 36C38 25 41 13 49 6c-1 10 5 17 4 28z" fill="url(#c1-8)"/>
+<path d="M56 31c-3-13 4-24 15-29-5 10-1 19-6 29z" fill="url(#c2-8)"/>
+<path d="M67 35c5-10 13-15 23-15-6 6-9 12-14 19z" fill="url(#c3-8)"/>
+<path d="M60 28c23 0 38 17 38 39s-16 37-38 37-38-15-38-37 15-39 38-39z" fill="url(#b-8)"/>
+<ellipse cx="46" cy="47" rx="16" ry="9" fill="url(#s-8)" transform="rotate(-24 46 47)"/>
+<ellipse cx="47" cy="68" rx="7" ry="9" fill="#141632"/><ellipse cx="73" cy="68" rx="7" ry="9" fill="#141632"/>
+<circle cx="49.6" cy="64.4" r="2.7" fill="#fff"/><circle cx="75.6" cy="64.4" r="2.7" fill="#fff"/>
+<ellipse cx="37" cy="80" rx="6" ry="3.6" fill="#FF6FB5" opacity=".55"/><ellipse cx="83" cy="80" rx="6" ry="3.6" fill="#FF6FB5" opacity=".55"/>
+<path d="M55 81q5 5 10 0" fill="none" stroke="#141632" stroke-width="2.8" stroke-linecap="round"/>
+</svg><div><b>Aurora</b><small><i class="m-dot on"></i>Writing a reply to @mayabuilds…</small></div></div>
+    <div class="m-sess"><span>Session 3 / 50</span><span class="m-bar"><i class="w62"></i></span></div>
+    <div class="m-stats"><span class="c1"><b>128</b>Likes</span><span class="c2"><b>46</b>Replies</span><span class="c3"><b>12</b>Follows</span><span class="c4"><b>9</b>Reposts</span></div>
+    <span class="m-btn dark"><svg class="m-ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg>Stop</span></div><span class="m-fab"><svg class="mascot" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="8 1 104 104">
+<defs>
+<linearGradient id="b-9" x1=".15" y1=".05" x2=".85" y2="1"><stop offset="0" stop-color="#7FFBD9"/><stop offset=".45" stop-color="#7AA8FF"/><stop offset="1" stop-color="#D98BFF"/></linearGradient>
+<radialGradient id="s-9" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff" stop-opacity=".8"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+<linearGradient id="c1-9" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#3DF5B5"/><stop offset="1" stop-color="#3DF5B5" stop-opacity=".35"/></linearGradient>
+<linearGradient id="c2-9" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#3CC8FF"/><stop offset="1" stop-color="#3CC8FF" stop-opacity=".35"/></linearGradient>
+<linearGradient id="c3-9" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#B48CFF"/><stop offset="1" stop-color="#F27CF0" stop-opacity=".4"/></linearGradient>
+</defs>
+<path d="M40 42c-9-6-13-15-11-24 4 8 10 12 17 17z" fill="url(#c1-9)"/>
+<path d="M46 36C38 25 41 13 49 6c-1 10 5 17 4 28z" fill="url(#c1-9)"/>
+<path d="M56 31c-3-13 4-24 15-29-5 10-1 19-6 29z" fill="url(#c2-9)"/>
+<path d="M67 35c5-10 13-15 23-15-6 6-9 12-14 19z" fill="url(#c3-9)"/>
+<path d="M60 28c23 0 38 17 38 39s-16 37-38 37-38-15-38-37 15-39 38-39z" fill="url(#b-9)"/>
+<ellipse cx="46" cy="47" rx="16" ry="9" fill="url(#s-9)" transform="rotate(-24 46 47)"/>
+<ellipse cx="47" cy="68" rx="7" ry="9" fill="#141632"/><ellipse cx="73" cy="68" rx="7" ry="9" fill="#141632"/>
+<circle cx="49.6" cy="64.4" r="2.7" fill="#fff"/><circle cx="75.6" cy="64.4" r="2.7" fill="#fff"/>
+<ellipse cx="37" cy="80" rx="6" ry="3.6" fill="#FF6FB5" opacity=".55"/><ellipse cx="83" cy="80" rx="6" ry="3.6" fill="#FF6FB5" opacity=".55"/>
+<path d="M55 81q5 5 10 0" fill="none" stroke="#141632" stroke-width="2.8" stroke-linecap="round"/>
+</svg><i class="m-ring"></i></span></div></div>
+
+  <section class="stats"><div data-reveal><b>4</b><span>drafts for every reply: only the most human one gets posted</span></div><div data-reveal><b>$0.40</b><span>of AI per 1,000 replies with Haiku, paid straight to Anthropic</span></div><div data-reveal><b>0</b><span>“so true”, “love this” or em dashes: AI tells get thrown away</span></div><div data-reveal><b>5</b><span>actions on autopilot: like, reply, follow, repost, bookmark</span></div></section>
+
+  <section class="pain" data-reveal>
+    <div class="pain-l"><span class="kicker">The problem</span><h2>Replies are how you grow on X. They’re also a full-time job.</h2></div>
+    <ul class="pain-r"><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg><span>X rewards the accounts that show up in replies, every day, all day.</span></li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg><span>Reply bots give themselves away in one line: “Great insight! 🚀”.</span></li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg><span>Reply tools bill you per month, then cap you at a few hundred replies a day.</span></li></ul>
+    <p class="pain-fix"><svg class="mascot" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="8 1 104 104">
+<defs>
+<linearGradient id="b-a" x1=".15" y1=".05" x2=".85" y2="1"><stop offset="0" stop-color="#7FFBD9"/><stop offset=".45" stop-color="#7AA8FF"/><stop offset="1" stop-color="#D98BFF"/></linearGradient>
+<radialGradient id="s-a" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff" stop-opacity=".8"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+<linearGradient id="c1-a" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#3DF5B5"/><stop offset="1" stop-color="#3DF5B5" stop-opacity=".35"/></linearGradient>
+<linearGradient id="c2-a" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#3CC8FF"/><stop offset="1" stop-color="#3CC8FF" stop-opacity=".35"/></linearGradient>
+<linearGradient id="c3-a" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#B48CFF"/><stop offset="1" stop-color="#F27CF0" stop-opacity=".4"/></linearGradient>
+</defs>
+<path d="M40 42c-9-6-13-15-11-24 4 8 10 12 17 17z" fill="url(#c1-a)"/>
+<path d="M46 36C38 25 41 13 49 6c-1 10 5 17 4 28z" fill="url(#c1-a)"/>
+<path d="M56 31c-3-13 4-24 15-29-5 10-1 19-6 29z" fill="url(#c2-a)"/>
+<path d="M67 35c5-10 13-15 23-15-6 6-9 12-14 19z" fill="url(#c3-a)"/>
+<path d="M60 28c23 0 38 17 38 39s-16 37-38 37-38-15-38-37 15-39 38-39z" fill="url(#b-a)"/>
+<ellipse cx="46" cy="47" rx="16" ry="9" fill="url(#s-a)" transform="rotate(-24 46 47)"/>
+<ellipse cx="47" cy="68" rx="7" ry="9" fill="#141632"/><ellipse cx="73" cy="68" rx="7" ry="9" fill="#141632"/>
+<circle cx="49.6" cy="64.4" r="2.7" fill="#fff"/><circle cx="75.6" cy="64.4" r="2.7" fill="#fff"/>
+<ellipse cx="37" cy="80" rx="6" ry="3.6" fill="#FF6FB5" opacity=".55"/><ellipse cx="83" cy="80" rx="6" ry="3.6" fill="#FF6FB5" opacity=".55"/>
+<path d="M55 81q5 5 10 0" fill="none" stroke="#141632" stroke-width="2.8" stroke-linecap="round"/>
+</svg><span>Aurora shows up for you, all day, and sounds like you, not like a bot.</span></p>
+  </section>
+
+  <section class="sec" id="features">
+    <div class="sh"><span class="kicker">What Aurora does</span><h2>Everything a great reply guy does. <em>Minus the hours.</em></h2></div>
+    <div class="feats"><article class="feat" data-reveal><span class="fi"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></span><h3>Reads the post like you do</h3><p>Its text, up to two pictures, the post it quotes, the link preview, and who wrote it: bio, followers, their latest posts.</p></article><article class="feat" data-reveal><span class="fi"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.7 7.1L4 20.5l1.4-4.8A8 8 0 1 1 21 12Z"/></svg></span><h3>Replies like one of their people</h3><p>It answers the joke, asks back or talks about its own day, in a shape picked at random. It never describes the picture.</p></article><article class="feat" data-reveal><span class="fi"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4.5 6v5.6c0 4.7 3.2 8.4 7.5 9.4 4.3-1 7.5-4.7 7.5-9.4V6L12 3Z"/><path d="m8.8 12.2 2.2 2.2 4.4-4.6"/></svg></span><h3>Throws away AI tells</h3><p>Drafts that sound like a bot, repeat the post, follow AI formulas or reuse a pet word are dropped before anything gets posted.</p></article><article class="feat" data-reveal><span class="fi"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></svg></span><h3>Autopilot in sessions</h3><p>A few actions, a break, a fresh feed, then again. Human pace, and a cursor that glides to every button so you can watch.</p></article><article class="feat" data-reveal><span class="fi"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg></span><h3>Rules you control</h3><p>Post age, author’s followers, mutuals only, languages, blocked and target words, max actions per account, daily reply cap.</p></article><article class="feat" data-reveal><span class="fi"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V12m0-1.5v-2a1.5 1.5 0 0 1 3 0V12m0-1a1.5 1.5 0 0 1 3 0v4.5a6.5 6.5 0 0 1-6.5 6.5h-.6a6 6 0 0 1-4.6-2.2L3.6 16a1.6 1.6 0 0 1 2.4-2.1L8 16"/></svg></span><h3>Manual mode</h3><p>An Aurora button in every reply box on X: she writes the reply, you read it and click Reply yourself.</p></article></div>
+  </section>
+
+  <section class="sec show">
+    <div class="sh"><span class="kicker">See it work</span><h2>Four drafts. Only the human one ships.</h2><p>Claude thinks first: what the post is really doing, what the picture adds, and what someone from the author’s circle would type back. Then it writes four drafts in your style, and Aurora posts the best one left after every check.</p></div>
+    <div class="stage" data-reveal><div class="glow"></div><div class="m-scene au solo"><div class="m-card wide"><div class="m-ch"><svg class="mascot" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="8 1 104 104">
+<defs>
+<linearGradient id="b-b" x1=".15" y1=".05" x2=".85" y2="1"><stop offset="0" stop-color="#7FFBD9"/><stop offset=".45" stop-color="#7AA8FF"/><stop offset="1" stop-color="#D98BFF"/></linearGradient>
+<radialGradient id="s-b" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff" stop-opacity=".8"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+<linearGradient id="c1-b" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#3DF5B5"/><stop offset="1" stop-color="#3DF5B5" stop-opacity=".35"/></linearGradient>
+<linearGradient id="c2-b" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#3CC8FF"/><stop offset="1" stop-color="#3CC8FF" stop-opacity=".35"/></linearGradient>
+<linearGradient id="c3-b" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#B48CFF"/><stop offset="1" stop-color="#F27CF0" stop-opacity=".4"/></linearGradient>
+</defs>
+<path d="M40 42c-9-6-13-15-11-24 4 8 10 12 17 17z" fill="url(#c1-b)"/>
+<path d="M46 36C38 25 41 13 49 6c-1 10 5 17 4 28z" fill="url(#c1-b)"/>
+<path d="M56 31c-3-13 4-24 15-29-5 10-1 19-6 29z" fill="url(#c2-b)"/>
+<path d="M67 35c5-10 13-15 23-15-6 6-9 12-14 19z" fill="url(#c3-b)"/>
+<path d="M60 28c23 0 38 17 38 39s-16 37-38 37-38-15-38-37 15-39 38-39z" fill="url(#b-b)"/>
+<ellipse cx="46" cy="47" rx="16" ry="9" fill="url(#s-b)" transform="rotate(-24 46 47)"/>
+<ellipse cx="47" cy="68" rx="7" ry="9" fill="#141632"/><ellipse cx="73" cy="68" rx="7" ry="9" fill="#141632"/>
+<circle cx="49.6" cy="64.4" r="2.7" fill="#fff"/><circle cx="75.6" cy="64.4" r="2.7" fill="#fff"/>
+<ellipse cx="37" cy="80" rx="6" ry="3.6" fill="#FF6FB5" opacity=".55"/><ellipse cx="83" cy="80" rx="6" ry="3.6" fill="#FF6FB5" opacity=".55"/>
+<path d="M55 81q5 5 10 0" fill="none" stroke="#141632" stroke-width="2.8" stroke-linecap="round"/>
+</svg><div><b>Try Aurora</b><small>4 drafts, best first · why each one was dropped</small></div></div>
+  <div class="m-quote"><b>@mayabuilds</b> shipped my first AI agent today. it booked 3 sales calls while I slept</div>
+  <ol class="m-drafts"><li class="ok"><span class="m-n">1</span><p>ok this is the dream lol. what did you build it with</p><em><svg class="m-ic " viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Posted</em></li><li class=""><span class="m-n">2</span><p>congrats!! what stack did you use</p><em>Kept as backup</em></li><li class="no"><span class="m-n">3</span><p>Love this! Truly the future of sales 🚀</p><em><svg class="m-ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>Sounds like AI</em></li><li class="no"><span class="m-n">4</span><p>an AI agent that books sales calls while you sleep, brave</p><em><svg class="m-ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>AI formula: “…, brave”</em></li></ol>
+  <div class="m-foot"><span>Haiku · thinking: low</span><span>$0.0004</span></div></div></div></div>
+  </section>
+
+  <section class="sec">
+    <div class="sh"><span class="kicker">How it works</span><h2>Up and running <em>in three steps.</em></h2></div>
+    <ol class="how"><li data-reveal><span class="num">01</span><b>Install and paste your key</b><p>Create a Claude API key and add $5 of prepaid credit. It lasts a long time.</p></li><li data-reveal><span class="num">02</span><b>Pick your voice</b><p>A style preset or your own words. Test it on any post in Settings and see all 4 drafts.</p></li><li data-reveal><span class="num">03</span><b>Press Start on X</b><p>Watch her work in the live panel, or fold it away and get on with your day.</p></li></ol>
+  </section>
+
+  <section class="sec pricing" id="pricing" data-plan="monthly">
+    <div class="sh"><span class="kicker">Pricing</span><h2>Start free. <em>Go Pro when it pays.</em></h2></div>
+    <div class="plans" role="group" aria-label="Billing">
+      <button type="button" data-set-plan="monthly" aria-pressed="true">Monthly</button>
+      <button type="button" data-set-plan="lifetime" aria-pressed="false">Lifetime <em>pay once</em></button>
+    </div>
+    <div class="tiers">
+      <div class="tier free" data-reveal>
+        <span class="tn">Free</span>
+        <div class="price"><b>$0</b><small>forever</small></div>
+        <p class="pnote">No card, no account, no time limit.</p>
+        <ul class="ticks"><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>10 AI replies a day, in your voice</span></li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>40 autopilot actions a day</span></li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Manual mode in every reply box</span></li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Haiku brain (bring your own key)</span></li></ul>
+        <a class="btn ghost" href="https://github.com/0xSyfer/Aurora" target="_blank" rel="noopener noreferrer">Get it free <span class="a">→</span></a>
+      </div>
+      <div class="tier pro" data-reveal>
+        <span class="tn"><svg class="mascot" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="8 1 104 104">
+<defs>
+<linearGradient id="b-c" x1=".15" y1=".05" x2=".85" y2="1"><stop offset="0" stop-color="#7FFBD9"/><stop offset=".45" stop-color="#7AA8FF"/><stop offset="1" stop-color="#D98BFF"/></linearGradient>
+<radialGradient id="s-c" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff" stop-opacity=".8"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+<linearGradient id="c1-c" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#3DF5B5"/><stop offset="1" stop-color="#3DF5B5" stop-opacity=".35"/></linearGradient>
+<linearGradient id="c2-c" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#3CC8FF"/><stop offset="1" stop-color="#3CC8FF" stop-opacity=".35"/></linearGradient>
+<linearGradient id="c3-c" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#B48CFF"/><stop offset="1" stop-color="#F27CF0" stop-opacity=".4"/></linearGradient>
+</defs>
+<path d="M40 42c-9-6-13-15-11-24 4 8 10 12 17 17z" fill="url(#c1-c)"/>
+<path d="M46 36C38 25 41 13 49 6c-1 10 5 17 4 28z" fill="url(#c1-c)"/>
+<path d="M56 31c-3-13 4-24 15-29-5 10-1 19-6 29z" fill="url(#c2-c)"/>
+<path d="M67 35c5-10 13-15 23-15-6 6-9 12-14 19z" fill="url(#c3-c)"/>
+<path d="M60 28c23 0 38 17 38 39s-16 37-38 37-38-15-38-37 15-39 38-39z" fill="url(#b-c)"/>
+<ellipse cx="46" cy="47" rx="16" ry="9" fill="url(#s-c)" transform="rotate(-24 46 47)"/>
+<ellipse cx="47" cy="68" rx="7" ry="9" fill="#141632"/><ellipse cx="73" cy="68" rx="7" ry="9" fill="#141632"/>
+<circle cx="49.6" cy="64.4" r="2.7" fill="#fff"/><circle cx="75.6" cy="64.4" r="2.7" fill="#fff"/>
+<ellipse cx="37" cy="80" rx="6" ry="3.6" fill="#FF6FB5" opacity=".55"/><ellipse cx="83" cy="80" rx="6" ry="3.6" fill="#FF6FB5" opacity=".55"/>
+<path d="M55 81q5 5 10 0" fill="none" stroke="#141632" stroke-width="2.8" stroke-linecap="round"/>
+</svg>Aurora Pro <i>No limits</i></span>
+        <div class="price"><span class="pm"><b>$12</b><small>/ month</small></span><span class="pl"><b>$99</b><small>once</small></span></div>
+        <p class="pnote"><span class="pm">About $0.40 a day. Cancel anytime.</span><span class="pl">Yours for good. Pays for itself in 9 months.</span></p>
+        <p class="plus">Everything in Free, plus:</p>
+        <ul class="ticks"><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Unlimited AI replies</span></li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Unlimited autopilot: likes, replies, follows, reposts</span></li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Sonnet and Opus brains</span></li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>AI bookmarks that train your feed</span></li></ul>
+        <a class="btn invert brand shine" href="#pricing" data-soon>Get Aurora Pro <span class="a">→</span></a>
+        <p class="secure"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Secure checkout by Stripe. Your key shows up right after payment.</p>
+      </div>
+    </div>
+    <a class="suite-band" href="../apps/#suite" data-reveal>
+      <span class="sb-m"><svg class="mascot" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="8 1 104 104">
+<defs>
+<linearGradient id="b-d" x1=".15" y1=".05" x2=".85" y2="1"><stop offset="0" stop-color="#7FFBD9"/><stop offset=".45" stop-color="#7AA8FF"/><stop offset="1" stop-color="#D98BFF"/></linearGradient>
+<radialGradient id="s-d" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff" stop-opacity=".8"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+<linearGradient id="c1-d" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#3DF5B5"/><stop offset="1" stop-color="#3DF5B5" stop-opacity=".35"/></linearGradient>
+<linearGradient id="c2-d" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#3CC8FF"/><stop offset="1" stop-color="#3CC8FF" stop-opacity=".35"/></linearGradient>
+<linearGradient id="c3-d" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#B48CFF"/><stop offset="1" stop-color="#F27CF0" stop-opacity=".4"/></linearGradient>
+</defs>
+<path d="M40 42c-9-6-13-15-11-24 4 8 10 12 17 17z" fill="url(#c1-d)"/>
+<path d="M46 36C38 25 41 13 49 6c-1 10 5 17 4 28z" fill="url(#c1-d)"/>
+<path d="M56 31c-3-13 4-24 15-29-5 10-1 19-6 29z" fill="url(#c2-d)"/>
+<path d="M67 35c5-10 13-15 23-15-6 6-9 12-14 19z" fill="url(#c3-d)"/>
+<path d="M60 28c23 0 38 17 38 39s-16 37-38 37-38-15-38-37 15-39 38-39z" fill="url(#b-d)"/>
+<ellipse cx="46" cy="47" rx="16" ry="9" fill="url(#s-d)" transform="rotate(-24 46 47)"/>
+<ellipse cx="47" cy="68" rx="7" ry="9" fill="#141632"/><ellipse cx="73" cy="68" rx="7" ry="9" fill="#141632"/>
+<circle cx="49.6" cy="64.4" r="2.7" fill="#fff"/><circle cx="75.6" cy="64.4" r="2.7" fill="#fff"/>
+<ellipse cx="37" cy="80" rx="6" ry="3.6" fill="#FF6FB5" opacity=".55"/><ellipse cx="83" cy="80" rx="6" ry="3.6" fill="#FF6FB5" opacity=".55"/>
+<path d="M55 81q5 5 10 0" fill="none" stroke="#141632" stroke-width="2.8" stroke-linecap="round"/>
+</svg><svg class="mascot" aria-hidden="true" focusable="false" viewBox="8 4 104 104" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="fk1z94b-e" x1=".25" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="#FFE27A"/><stop offset=".55" stop-color="#FFC233"/><stop offset="1" stop-color="#F29A12"/></linearGradient>
+<linearGradient id="fk1z94w-e" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFB21A"/><stop offset="1" stop-color="#E07F0A"/></linearGradient>
+<radialGradient id="fk1z94g-e" cx="50%" cy="58%" r="50%"><stop offset="0" stop-color="#FFC233" stop-opacity=".3"/><stop offset="1" stop-color="#FFC233" stop-opacity="0"/></radialGradient>
+</defs>
+
+<g>
+<path d="M58 22c-2-8 2-13 8-14-3 4-2 8 0 11 2-5 7-7 11-6-5 3-7 7-7 11z" fill="#F29A12"/>
+<path d="M60 22c22 0 38 17 38 40 0 22-17 36-38 36S22 84 22 62c0-23 16-40 38-40z" fill="url(#fk1z94b-e)"/>
+<path d="M27 62c-9 2-14 10-12 19 8-1 15-6 18-13z" fill="url(#fk1z94w-e)"/>
+<path d="M93 62c9 2 14 10 12 19-8-1-15-6-18-13z" fill="url(#fk1z94w-e)"/>
+<ellipse cx="48" cy="40" rx="12" ry="6" fill="#fff" opacity=".35" transform="rotate(-18 48 40)"/>
+<path d="M60 70c11 0 19 6 19 14S71 97 60 97s-19-5-19-13 8-14 19-14z" fill="#FFF3C4" opacity=".75"/>
+<g><circle cx="47" cy="56" r="5.2" fill="#2A1A05"/><circle cx="73" cy="56" r="5.2" fill="#2A1A05"/><circle cx="48.8" cy="54.2" r="1.9" fill="#fff"/><circle cx="74.8" cy="54.2" r="1.9" fill="#fff"/></g>
+<ellipse cx="40" cy="67" rx="4.6" ry="2.8" fill="#FF8A5B" opacity=".55"/><ellipse cx="80" cy="67" rx="4.6" ry="2.8" fill="#FF8A5B" opacity=".55"/>
+<path d="M54 63h12l-6 7z" fill="#F07A0A" stroke="#C45E05" stroke-width="1.2" stroke-linejoin="round"/>
+</g>
+</svg><svg class="mascot" aria-hidden="true" focusable="false" viewBox="4 9 112 112" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="sn1cy9b-f" x1=".2" y1="0" x2=".8" y2="1"><stop offset="0" stop-color="#FF7A7F"/><stop offset=".5" stop-color="#FF3347"/><stop offset="1" stop-color="#D4183A"/></linearGradient>
+<linearGradient id="sn1cy9a-f" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF5A64"/><stop offset="1" stop-color="#E0213F"/></linearGradient>
+<radialGradient id="sn1cy9g-f" cx="50%" cy="60%" r="50%"><stop offset="0" stop-color="#FF3347" stop-opacity=".28"/><stop offset="1" stop-color="#FF3347" stop-opacity="0"/></radialGradient>
+</defs>
+
+<g>
+<g fill="none" stroke="#D4183A" stroke-width="4.2" stroke-linecap="round"><path d="M35 88l-11 8"/><path d="M40 94l-8 11"/><path d="M85 88l11 8"/><path d="M80 94l8 11"/></g>
+<g><path d="M33 73Q19 70 18 57" fill="none" stroke="url(#sn1cy9a-f)" stroke-width="7" stroke-linecap="round"/>
+<g><path d="M18 46L24.5 34.7A13 13 0 0 1 18 59Z" fill="url(#sn1cy9b-f)"/><path d="M18 46L18 59A13 13 0 0 1 11.5 34.7Z" fill="url(#sn1cy9b-f)"/></g></g>
+<g transform="translate(120 0) scale(-1 1)"><g><path d="M33 73Q19 70 18 57" fill="none" stroke="url(#sn1cy9a-f)" stroke-width="7" stroke-linecap="round"/>
+<g><path d="M18 46L24.5 34.7A13 13 0 0 1 18 59Z" fill="url(#sn1cy9b-f)"/><path d="M18 46L18 59A13 13 0 0 1 11.5 34.7Z" fill="url(#sn1cy9b-f)"/></g></g></g>
+<path d="M49 58L46 42M71 58L74 42" stroke="#E0213F" stroke-width="5" stroke-linecap="round"/>
+<ellipse cx="60" cy="76" rx="35" ry="25" fill="url(#sn1cy9b-f)"/>
+<ellipse cx="49" cy="65" rx="14" ry="5.5" fill="#fff" opacity=".3" transform="rotate(-12 49 65)"/>
+<g><circle cx="46" cy="36" r="10.5" fill="#fff" stroke="#E0213F" stroke-width="2.2"/><circle cx="74" cy="36" r="10.5" fill="#fff" stroke="#E0213F" stroke-width="2.2"/>
+<g><circle cx="47" cy="37" r="5.2" fill="#17111C"/><circle cx="75" cy="37" r="5.2" fill="#17111C"/><circle cx="48.8" cy="35" r="1.8" fill="#fff"/><circle cx="76.8" cy="35" r="1.8" fill="#fff"/></g></g>
+
+
+<ellipse cx="44" cy="82" rx="5" ry="3" fill="#FFC2CC" opacity=".75"/><ellipse cx="76" cy="82" rx="5" ry="3" fill="#FFC2CC" opacity=".75"/>
+<path d="M55 80q5 5 10 0" fill="none" stroke="#6E0B1F" stroke-width="2.6" stroke-linecap="round"/>
+</g>
+
+</svg><svg class="mascot" aria-hidden="true" focusable="false" viewBox="5 6 110 110" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="sf1zw4e-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B07448"/><stop offset="1" stop-color="#7E4B2C"/></linearGradient>
+<linearGradient id="sf1zw4f-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBEBD6"/><stop offset="1" stop-color="#F1D6B4"/></linearGradient>
+<radialGradient id="sf1zw4n-g" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#3A3350"/><stop offset="1" stop-color="#14111F"/></radialGradient>
+<radialGradient id="sf1zw4g-g" cx="50%" cy="55%" r="50%"><stop offset="0" stop-color="#7C5CFF" stop-opacity=".22"/><stop offset="1" stop-color="#7C5CFF" stop-opacity="0"/></radialGradient>
+</defs>
+
+<g>
+<path d="M33 34C15 36 7 58 11 80c2 11 13 14 18 5 6-11 9-29 13-42z" fill="url(#sf1zw4e-g)"/>
+<path d="M87 34c18 2 26 24 22 46-2 11-13 14-18 5-6-11-9-29-13-42z" fill="url(#sf1zw4e-g)"/>
+<path d="M60 22c21 0 34 15 34 37 0 24-15 41-34 41S26 83 26 59c0-22 13-37 34-37z" fill="url(#sf1zw4f-g)"/>
+<path d="M36 36c6-9 14-14 24-14s18 5 24 14c-6 7-14 10-24 10s-18-3-24-10z" fill="#C98B5B"/>
+<path d="M60 24c-3 8-4 20-3 34h6c1-14 0-26-3-34z" fill="#FFF8EE"/>
+<ellipse cx="73.5" cy="58" rx="10" ry="9" fill="#C98B5B"/>
+<g><g><circle cx="46.5" cy="58.5" r="5" fill="#14111F"/><circle cx="73.5" cy="58.5" r="5" fill="#14111F"/><circle cx="48.4" cy="56.8" r="1.8" fill="#fff"/><circle cx="75.4" cy="56.8" r="1.8" fill="#fff"/></g></g>
+<ellipse cx="38" cy="71" rx="5" ry="3" fill="#FF9BB0" opacity=".5"/><ellipse cx="82" cy="71" rx="5" ry="3" fill="#FF9BB0" opacity=".5"/>
+<ellipse cx="60" cy="79" rx="19" ry="14" fill="#FFF8EE"/>
+<path d="M60 76v4M53 81q7 6 14 0" fill="none" stroke="#14111F" stroke-width="2.4" stroke-linecap="round"/>
+<g><path d="M60 64c6 0 10 2 10 6s-5 7-10 7-10-3-10-7 4-6 10-6z" fill="url(#sf1zw4n-g)"/><ellipse cx="57" cy="66.5" rx="3" ry="1.5" fill="#fff" opacity=".7"/></g>
+</g>
+</svg><svg class="mascot" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="6 2 108 108"><defs><linearGradient id="pyb-h" x1=".3" y1="1" x2=".6" y2="0"><stop offset="0" stop-color="#E8380F"/><stop offset=".55" stop-color="#FF6A26"/><stop offset="1" stop-color="#FFA63A"/></linearGradient><linearGradient id="pyc-h" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#FFC94A"/><stop offset="1" stop-color="#FFF2BF"/></linearGradient></defs><path fill="url(#pyb-h)" d="M60 108C40.5 108 26 93.5 26 75c0-10 4-18 9-25-1-7-3-13-6-19 8 3 14 8 17 15 1-14 7-25 18-38 1 11 3 19 7 26 1 3 1 7 0 11 4-5 10-8 17-9-3 7-3 13-1 20 4 6 7 12 7 20C94 93.5 79.5 108 60 108Z"/><ellipse cx="53" cy="36" rx="3.6" ry="9" fill="#fff" opacity=".32" transform="rotate(24 53 36)"/><path fill="url(#pyc-h)" d="M60 101c-12 0-20.5-8.8-20.5-20.5 0-9.4 5.6-15.5 11.2-21.6 1 5.6 3.8 8.4 7.5 9.4-1-6.6 1.9-12.2 6.6-16 7.5 7.5 16 15 16 28.2 0 11.7-8.8 20.5-20.8 20.5Z"/><circle cx="51" cy="81" r="5.2" fill="#2A1208"/><circle cx="69" cy="81" r="5.2" fill="#2A1208"/><circle cx="52.8" cy="79" r="1.9" fill="#fff"/><circle cx="70.8" cy="79" r="1.9" fill="#fff"/><ellipse cx="46.5" cy="89" rx="4.2" ry="2.6" fill="#FF7A4D" opacity=".55"/><ellipse cx="73.5" cy="89" rx="4.2" ry="2.6" fill="#FF7A4D" opacity=".55"/><path d="M55.5 90q4.5 4.5 9 0" fill="none" stroke="#7A2508" stroke-width="2.6" stroke-linecap="round"/></svg></span>
+      <span class="sb-t"><b>Want all five? Get the Syfer Suite.</b><span>Every app, Pro, for <span class="pm">$24 a month</span><span class="pl">$199 once</span>. That’s <span class="pm">47</span><span class="pl">39</span>% off.</span></span>
+      <span class="sb-a">See the Suite <span class="a">→</span></span>
+    </a>
+  </section>
+
+  <section class="sec" id="faq">
+    <div class="sh"><span class="kicker">FAQ</span><h2>Questions, <em>answered.</em></h2></div>
+    <div class="faq"><details><summary>Is Aurora free?</summary><p>Yes. The free plan gives you 10 AI replies and 40 autopilot actions a day, for as long as you like. Pro removes every limit and unlocks the Sonnet and Opus brains.</p></details><details><summary>Why do I need my own AI key?</summary><p>Aurora talks to Claude with your own key, so you pay Anthropic directly for what you use: about $0.40 per 1,000 replies with Haiku. No markup, and your posts never go through a Syfer server.</p></details><details><summary>Can X restrict my account?</summary><p>X forbids spam and can limit accounts that automate too much. Aurora works at a human pace in sessions with breaks, and stops by itself as soon as X shows a warning. Keep a reasonable pace, especially at first: your account stays your responsibility.</p></details><details><summary>Does Aurora see my password or my DMs?</summary><p>No. It never asks for your password and never opens your messages. It reads the posts on your screen and acts in your own X tab.</p></details><details><summary>Can I stop it in the middle of a reply?</summary><p>Yes. Stop means stop: if you stop Aurora while she’s typing, the draft is thrown away and nothing gets posted.</p></details><details><summary>Can I cancel Pro?</summary><p>Anytime, from the link in your Stripe receipt. Lifetime is paid once and is yours for good.</p></details></div>
+  </section>
+
+  <section class="final" data-reveal>
+    <div class="final-m"><svg class="mascot" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="8 1 104 104">
+<defs>
+<linearGradient id="b-i" x1=".15" y1=".05" x2=".85" y2="1"><stop offset="0" stop-color="#7FFBD9"/><stop offset=".45" stop-color="#7AA8FF"/><stop offset="1" stop-color="#D98BFF"/></linearGradient>
+<radialGradient id="s-i" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff" stop-opacity=".8"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+<linearGradient id="c1-i" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#3DF5B5"/><stop offset="1" stop-color="#3DF5B5" stop-opacity=".35"/></linearGradient>
+<linearGradient id="c2-i" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#3CC8FF"/><stop offset="1" stop-color="#3CC8FF" stop-opacity=".35"/></linearGradient>
+<linearGradient id="c3-i" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#B48CFF"/><stop offset="1" stop-color="#F27CF0" stop-opacity=".4"/></linearGradient>
+</defs>
+<path d="M40 42c-9-6-13-15-11-24 4 8 10 12 17 17z" fill="url(#c1-i)"/>
+<path d="M46 36C38 25 41 13 49 6c-1 10 5 17 4 28z" fill="url(#c1-i)"/>
+<path d="M56 31c-3-13 4-24 15-29-5 10-1 19-6 29z" fill="url(#c2-i)"/>
+<path d="M67 35c5-10 13-15 23-15-6 6-9 12-14 19z" fill="url(#c3-i)"/>
+<path d="M60 28c23 0 38 17 38 39s-16 37-38 37-38-15-38-37 15-39 38-39z" fill="url(#b-i)"/>
+<ellipse cx="46" cy="47" rx="16" ry="9" fill="url(#s-i)" transform="rotate(-24 46 47)"/>
+<ellipse cx="47" cy="68" rx="7" ry="9" fill="#141632"/><ellipse cx="73" cy="68" rx="7" ry="9" fill="#141632"/>
+<circle cx="49.6" cy="64.4" r="2.7" fill="#fff"/><circle cx="75.6" cy="64.4" r="2.7" fill="#fff"/>
+<ellipse cx="37" cy="80" rx="6" ry="3.6" fill="#FF6FB5" opacity=".55"/><ellipse cx="83" cy="80" rx="6" ry="3.6" fill="#FF6FB5" opacity=".55"/>
+<path d="M55 81q5 5 10 0" fill="none" stroke="#141632" stroke-width="2.8" stroke-linecap="round"/>
+</svg></div>
+    <h2>Your replies on autopilot. Your voice intact.</h2>
+    <p>Free to start. Pro from $12 a month, or $99 once.</p>
+    <div class="cta">
+      <a class="btn invert ring shine" href="https://github.com/0xSyfer/Aurora" target="_blank" rel="noopener noreferrer">Get it free <span class="a">→</span></a>
+      <a class="btn line" href="#pricing">Compare plans</a>
+    </div>
+    <p class="note">Works in Chrome and other Chromium browsers on desktop.</p>
+  </section>
+
+  <section class="more">
+    <div class="shead"><h2>More from Syfer</h2><span class="ln"></span></div>
+    <div class="more-grid"><a class="mcard t-flock" href="../flock/"><svg class="mascot" aria-hidden="true" focusable="false" viewBox="8 4 104 104" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="fk1z94b-j" x1=".25" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="#FFE27A"/><stop offset=".55" stop-color="#FFC233"/><stop offset="1" stop-color="#F29A12"/></linearGradient>
+<linearGradient id="fk1z94w-j" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFB21A"/><stop offset="1" stop-color="#E07F0A"/></linearGradient>
+<radialGradient id="fk1z94g-j" cx="50%" cy="58%" r="50%"><stop offset="0" stop-color="#FFC233" stop-opacity=".3"/><stop offset="1" stop-color="#FFC233" stop-opacity="0"/></radialGradient>
+</defs>
+
+<g>
+<path d="M58 22c-2-8 2-13 8-14-3 4-2 8 0 11 2-5 7-7 11-6-5 3-7 7-7 11z" fill="#F29A12"/>
+<path d="M60 22c22 0 38 17 38 40 0 22-17 36-38 36S22 84 22 62c0-23 16-40 38-40z" fill="url(#fk1z94b-j)"/>
+<path d="M27 62c-9 2-14 10-12 19 8-1 15-6 18-13z" fill="url(#fk1z94w-j)"/>
+<path d="M93 62c9 2 14 10 12 19-8-1-15-6-18-13z" fill="url(#fk1z94w-j)"/>
+<ellipse cx="48" cy="40" rx="12" ry="6" fill="#fff" opacity=".35" transform="rotate(-18 48 40)"/>
+<path d="M60 70c11 0 19 6 19 14S71 97 60 97s-19-5-19-13 8-14 19-14z" fill="#FFF3C4" opacity=".75"/>
+<g><circle cx="47" cy="56" r="5.2" fill="#2A1A05"/><circle cx="73" cy="56" r="5.2" fill="#2A1A05"/><circle cx="48.8" cy="54.2" r="1.9" fill="#fff"/><circle cx="74.8" cy="54.2" r="1.9" fill="#fff"/></g>
+<ellipse cx="40" cy="67" rx="4.6" ry="2.8" fill="#FF8A5B" opacity=".55"/><ellipse cx="80" cy="67" rx="4.6" ry="2.8" fill="#FF8A5B" opacity=".55"/>
+<path d="M54 63h12l-6 7z" fill="#F07A0A" stroke="#C45E05" stroke-width="1.2" stroke-linejoin="round"/>
+</g>
+</svg><span class="t"><b>Flock</b><span>Spot crypto cults before they trend.</span></span><span class="arr">→</span></a><a class="mcard t-snip" href="../snip/"><svg class="mascot" aria-hidden="true" focusable="false" viewBox="4 9 112 112" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="sn1cy9b-k" x1=".2" y1="0" x2=".8" y2="1"><stop offset="0" stop-color="#FF7A7F"/><stop offset=".5" stop-color="#FF3347"/><stop offset="1" stop-color="#D4183A"/></linearGradient>
+<linearGradient id="sn1cy9a-k" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF5A64"/><stop offset="1" stop-color="#E0213F"/></linearGradient>
+<radialGradient id="sn1cy9g-k" cx="50%" cy="60%" r="50%"><stop offset="0" stop-color="#FF3347" stop-opacity=".28"/><stop offset="1" stop-color="#FF3347" stop-opacity="0"/></radialGradient>
+</defs>
+
+<g>
+<g fill="none" stroke="#D4183A" stroke-width="4.2" stroke-linecap="round"><path d="M35 88l-11 8"/><path d="M40 94l-8 11"/><path d="M85 88l11 8"/><path d="M80 94l8 11"/></g>
+<g><path d="M33 73Q19 70 18 57" fill="none" stroke="url(#sn1cy9a-k)" stroke-width="7" stroke-linecap="round"/>
+<g><path d="M18 46L24.5 34.7A13 13 0 0 1 18 59Z" fill="url(#sn1cy9b-k)"/><path d="M18 46L18 59A13 13 0 0 1 11.5 34.7Z" fill="url(#sn1cy9b-k)"/></g></g>
+<g transform="translate(120 0) scale(-1 1)"><g><path d="M33 73Q19 70 18 57" fill="none" stroke="url(#sn1cy9a-k)" stroke-width="7" stroke-linecap="round"/>
+<g><path d="M18 46L24.5 34.7A13 13 0 0 1 18 59Z" fill="url(#sn1cy9b-k)"/><path d="M18 46L18 59A13 13 0 0 1 11.5 34.7Z" fill="url(#sn1cy9b-k)"/></g></g></g>
+<path d="M49 58L46 42M71 58L74 42" stroke="#E0213F" stroke-width="5" stroke-linecap="round"/>
+<ellipse cx="60" cy="76" rx="35" ry="25" fill="url(#sn1cy9b-k)"/>
+<ellipse cx="49" cy="65" rx="14" ry="5.5" fill="#fff" opacity=".3" transform="rotate(-12 49 65)"/>
+<g><circle cx="46" cy="36" r="10.5" fill="#fff" stroke="#E0213F" stroke-width="2.2"/><circle cx="74" cy="36" r="10.5" fill="#fff" stroke="#E0213F" stroke-width="2.2"/>
+<g><circle cx="47" cy="37" r="5.2" fill="#17111C"/><circle cx="75" cy="37" r="5.2" fill="#17111C"/><circle cx="48.8" cy="35" r="1.8" fill="#fff"/><circle cx="76.8" cy="35" r="1.8" fill="#fff"/></g></g>
+
+
+<ellipse cx="44" cy="82" rx="5" ry="3" fill="#FFC2CC" opacity=".75"/><ellipse cx="76" cy="82" rx="5" ry="3" fill="#FFC2CC" opacity=".75"/>
+<path d="M55 80q5 5 10 0" fill="none" stroke="#6E0B1F" stroke-width="2.6" stroke-linecap="round"/>
+</g>
+
+</svg><span class="t"><b>Snip</b><span>Unfollow the dead weight. Remove the fakes.</span></span><span class="arr">→</span></a><a class="mcard t-sniff" href="../sniff/"><svg class="mascot" aria-hidden="true" focusable="false" viewBox="5 6 110 110" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="sf1zw4e-l" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B07448"/><stop offset="1" stop-color="#7E4B2C"/></linearGradient>
+<linearGradient id="sf1zw4f-l" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBEBD6"/><stop offset="1" stop-color="#F1D6B4"/></linearGradient>
+<radialGradient id="sf1zw4n-l" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#3A3350"/><stop offset="1" stop-color="#14111F"/></radialGradient>
+<radialGradient id="sf1zw4g-l" cx="50%" cy="55%" r="50%"><stop offset="0" stop-color="#7C5CFF" stop-opacity=".22"/><stop offset="1" stop-color="#7C5CFF" stop-opacity="0"/></radialGradient>
+</defs>
+
+<g>
+<path d="M33 34C15 36 7 58 11 80c2 11 13 14 18 5 6-11 9-29 13-42z" fill="url(#sf1zw4e-l)"/>
+<path d="M87 34c18 2 26 24 22 46-2 11-13 14-18 5-6-11-9-29-13-42z" fill="url(#sf1zw4e-l)"/>
+<path d="M60 22c21 0 34 15 34 37 0 24-15 41-34 41S26 83 26 59c0-22 13-37 34-37z" fill="url(#sf1zw4f-l)"/>
+<path d="M36 36c6-9 14-14 24-14s18 5 24 14c-6 7-14 10-24 10s-18-3-24-10z" fill="#C98B5B"/>
+<path d="M60 24c-3 8-4 20-3 34h6c1-14 0-26-3-34z" fill="#FFF8EE"/>
+<ellipse cx="73.5" cy="58" rx="10" ry="9" fill="#C98B5B"/>
+<g><g><circle cx="46.5" cy="58.5" r="5" fill="#14111F"/><circle cx="73.5" cy="58.5" r="5" fill="#14111F"/><circle cx="48.4" cy="56.8" r="1.8" fill="#fff"/><circle cx="75.4" cy="56.8" r="1.8" fill="#fff"/></g></g>
+<ellipse cx="38" cy="71" rx="5" ry="3" fill="#FF9BB0" opacity=".5"/><ellipse cx="82" cy="71" rx="5" ry="3" fill="#FF9BB0" opacity=".5"/>
+<ellipse cx="60" cy="79" rx="19" ry="14" fill="#FFF8EE"/>
+<path d="M60 76v4M53 81q7 6 14 0" fill="none" stroke="#14111F" stroke-width="2.4" stroke-linecap="round"/>
+<g><path d="M60 64c6 0 10 2 10 6s-5 7-10 7-10-3-10-7 4-6 10-6z" fill="url(#sf1zw4n-l)"/><ellipse cx="57" cy="66.5" rx="3" ry="1.5" fill="#fff" opacity=".7"/></g>
+</g>
+</svg><span class="t"><b>Sniff</b><span>A truth score on every X account.</span></span><span class="arr">→</span></a><a class="mcard t-pyre" href="../pyre/"><svg class="mascot" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="6 2 108 108"><defs><linearGradient id="pyb-m" x1=".3" y1="1" x2=".6" y2="0"><stop offset="0" stop-color="#E8380F"/><stop offset=".55" stop-color="#FF6A26"/><stop offset="1" stop-color="#FFA63A"/></linearGradient><linearGradient id="pyc-m" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#FFC94A"/><stop offset="1" stop-color="#FFF2BF"/></linearGradient></defs><path fill="url(#pyb-m)" d="M60 108C40.5 108 26 93.5 26 75c0-10 4-18 9-25-1-7-3-13-6-19 8 3 14 8 17 15 1-14 7-25 18-38 1 11 3 19 7 26 1 3 1 7 0 11 4-5 10-8 17-9-3 7-3 13-1 20 4 6 7 12 7 20C94 93.5 79.5 108 60 108Z"/><ellipse cx="53" cy="36" rx="3.6" ry="9" fill="#fff" opacity=".32" transform="rotate(24 53 36)"/><path fill="url(#pyc-m)" d="M60 101c-12 0-20.5-8.8-20.5-20.5 0-9.4 5.6-15.5 11.2-21.6 1 5.6 3.8 8.4 7.5 9.4-1-6.6 1.9-12.2 6.6-16 7.5 7.5 16 15 16 28.2 0 11.7-8.8 20.5-20.8 20.5Z"/><circle cx="51" cy="81" r="5.2" fill="#2A1208"/><circle cx="69" cy="81" r="5.2" fill="#2A1208"/><circle cx="52.8" cy="79" r="1.9" fill="#fff"/><circle cx="70.8" cy="79" r="1.9" fill="#fff"/><ellipse cx="46.5" cy="89" rx="4.2" ry="2.6" fill="#FF7A4D" opacity=".55"/><ellipse cx="73.5" cy="89" rx="4.2" ry="2.6" fill="#FF7A4D" opacity=".55"/><path d="M55.5 90q4.5 4.5 9 0" fill="none" stroke="#7A2508" stroke-width="2.6" stroke-linecap="round"/></svg><span class="t"><b>Pyre</b><span>Burn the replies killing your reach.</span></span><span class="arr">→</span></a></div>
+    <p class="more-note">Every app is free to start. <a href="../apps/#suite">All five, Pro, from $24/month →</a></p>
+  </section>
+</main>
+
+<footer class="afoot">
+  <nav aria-label="More">
+    <a href="../apps/">All apps</a>
+    <a href="../apps/#suite">Syfer Suite</a>
+    <a href="../ai/">AI Cheat Code</a>
+    <a href="../apps/privacy/#aurora">Privacy</a>
+    <a href="../apps/terms/">Terms</a>
+    <a href="https://github.com/0xSyfer" target="_blank" rel="noopener noreferrer">GitHub</a>
+    <a href="https://x.com/0xSyfer" target="_blank" rel="noopener noreferrer">@0xSyfer</a>
+  </nav>
+  <p>© 2027 · SYFER · built in the trenches</p>
+  <p class="nx">Not affiliated with X Corp.</p>
+</footer>
+
+<div class="dock" id="dock"><span class="dock-t"><svg class="mascot" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="8 1 104 104">
+<defs>
+<linearGradient id="b-n" x1=".15" y1=".05" x2=".85" y2="1"><stop offset="0" stop-color="#7FFBD9"/><stop offset=".45" stop-color="#7AA8FF"/><stop offset="1" stop-color="#D98BFF"/></linearGradient>
+<radialGradient id="s-n" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff" stop-opacity=".8"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+<linearGradient id="c1-n" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#3DF5B5"/><stop offset="1" stop-color="#3DF5B5" stop-opacity=".35"/></linearGradient>
+<linearGradient id="c2-n" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#3CC8FF"/><stop offset="1" stop-color="#3CC8FF" stop-opacity=".35"/></linearGradient>
+<linearGradient id="c3-n" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#B48CFF"/><stop offset="1" stop-color="#F27CF0" stop-opacity=".4"/></linearGradient>
+</defs>
+<path d="M40 42c-9-6-13-15-11-24 4 8 10 12 17 17z" fill="url(#c1-n)"/>
+<path d="M46 36C38 25 41 13 49 6c-1 10 5 17 4 28z" fill="url(#c1-n)"/>
+<path d="M56 31c-3-13 4-24 15-29-5 10-1 19-6 29z" fill="url(#c2-n)"/>
+<path d="M67 35c5-10 13-15 23-15-6 6-9 12-14 19z" fill="url(#c3-n)"/>
+<path d="M60 28c23 0 38 17 38 39s-16 37-38 37-38-15-38-37 15-39 38-39z" fill="url(#b-n)"/>
+<ellipse cx="46" cy="47" rx="16" ry="9" fill="url(#s-n)" transform="rotate(-24 46 47)"/>
+<ellipse cx="47" cy="68" rx="7" ry="9" fill="#141632"/><ellipse cx="73" cy="68" rx="7" ry="9" fill="#141632"/>
+<circle cx="49.6" cy="64.4" r="2.7" fill="#fff"/><circle cx="75.6" cy="64.4" r="2.7" fill="#fff"/>
+<ellipse cx="37" cy="80" rx="6" ry="3.6" fill="#FF6FB5" opacity=".55"/><ellipse cx="83" cy="80" rx="6" ry="3.6" fill="#FF6FB5" opacity=".55"/>
+<path d="M55 81q5 5 10 0" fill="none" stroke="#141632" stroke-width="2.8" stroke-linecap="round"/>
+</svg><b>Aurora</b><span>Free · Pro $12/mo</span></span><a class="btn primary sm" href="#pricing">See plans</a></div>
+</body>
+</html>
