@@ -4,7 +4,7 @@ window.SYFER = {
   "api": null,
   "publicKey": null,
   "suite": {
-    "name": "Syfer Suite",
+    "name": "Fusion",
     "tagline": "Every Syfer app, Pro, one price.",
     "monthly": 24,
     "lifetime": 199

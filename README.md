@@ -15,7 +15,7 @@ Personal link page. Static site, no build step, no dependencies to install.
 | `app.js` | Renders the Socials / Trading cards and the copy-code button |
 | `face.webp` | Avatar + favicon |
 | `aurora/` `flock/` `snip/` `sniff/` `pyre/` | Sales page of each Syfer app (Chrome extension), with `og.png` link previews. **Generated: don't edit by hand** |
-| `apps/` | All apps + the Syfer Suite (`apps/index.html`), `welcome/` (Stripe sends buyers back here: shows the Pro key, `noindex`), `privacy/`, `terms/`, `frames/` (Chrome Web Store images as pages). Generated too |
+| `apps/` | All apps + Fusion, the all-apps Pro bundle (`apps/index.html`), `welcome/` (Stripe sends buyers back here: shows the Pro key, `noindex`), `privacy/`, `terms/`, `frames/` (Chrome Web Store images as pages). Generated too |
 | `apps/apps.css`, `apps/apps.js`, `apps/welcome.js` | Styles, animations / pricing switch, and the welcome page's key hand-over (hand-written) |
 | `apps/catalog.js` | Prices, plans and links, written by `syfer-pay` (`npm run configure`) from its `catalog.json` |
 | `tools/build-apps.mjs` | Builds all the apps pages, the home page's Apps section (between `<!-- apps:start -->` and `<!-- apps:end -->`), `sitemap.xml` and `robots.txt`. Words in `tools/apps-content.mjs`, mockups in `tools/apps-mocks.mjs` |

@@ -207,8 +207,8 @@ export const APPS = {
 
 export const HUB = {
   title: 'Syfer apps: five Chrome extensions to win on X',
-  meta: 'Aurora, Flock, Snip, Sniff and Pyre: an AI reply agent, a crypto radar, an unfollow cleaner, a truth score and a reply burner for X. Free plans, Pro with the Syfer Suite.',
-  h1: 'Five tools to win on X. <em>One suite.</em>',
+  meta: 'Aurora, Flock, Snip, Sniff and Pyre: an AI reply agent, a crypto radar, an unfollow cleaner, a truth score and a reply burner for X. Free plans, Pro for all five with Fusion.',
+  h1: 'Five tools to win on X. <em>Fuse them all.</em>',
   sub: 'An AI agent that replies like you, a radar for crypto cults, a cleaner for your follows, a truth score for every account, and a burner for your old replies. Each one is free to start.',
 };
 

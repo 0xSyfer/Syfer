@@ -2,7 +2,7 @@
 // Builds the Syfer apps' pages. Static HTML, no runtime dependency, no inline script or style (the site's CSP).
 //
 //   /aurora/ /flock/ /snip/ /sniff/ /pyre/   one sales page per app
-//   /apps/                                    every app + the Syfer Suite
+//   /apps/                                    every app + the all-apps bundle (catalog suite.name)
 //   /apps/welcome/                            where Stripe sends buyers back: shows the key and hands it to the apps
 //   /apps/privacy/  /apps/terms/
 //   /apps/frames/                             Chrome Web Store screenshots, promo tiles and link previews, as pages
@@ -41,6 +41,9 @@ const C = box.window.SYFER;
 if (!C?.apps) throw new Error('apps/catalog.js is missing: run `npm run configure` in syfer-pay');
 const money = (n) => `$${Number(n) % 1 ? Number(n).toFixed(2) : n}`;
 const sum = (k) => ORDER.reduce((t, id) => t + C.apps[id][k], 0);
+// The all-apps bundle: its name comes from catalog.json (internal id stays 'suite'), its anchor from the name.
+const BUNDLE = C.suite.name;
+const BID = BUNDLE.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const SAVE = { monthly: Math.round((1 - C.suite.monthly / sum('monthly')) * 100), lifetime: Math.round((1 - C.suite.lifetime / sum('lifetime')) * 100) };
 
 // ---------- mascots: the apps' own icons, copied next to the site so it builds without the app folders
@@ -140,12 +143,12 @@ function bar(up, current, ins) {
   const nav = ORDER.map((id) => `<a class="t-${id}" href="${up}${id}/"${id === current ? ' aria-current="page"' : ''} title="${C.apps[id].name}">${mascot(id)}<span>${C.apps[id].name}</span></a>`).join('');
   const cta = ins
     ? `<a class="btn primary sm shine" href="${esc(ins.href)}"${ext(ins.href)}>${ins.short}<span class="a">→</span></a>`
-    : `<a class="btn primary sm shine" href="#suite">Get the Suite<span class="a">→</span></a>`;
+    : `<a class="btn primary sm shine" href="#${BID}">Get ${BUNDLE}<span class="a">→</span></a>`;
   return `<header class="bar">
   <a class="brand" href="${up}">SYFER</a>
   <nav class="appnav" aria-label="Syfer apps">${nav}</nav>
   <span class="spacer"></span>
-  <a class="btn ghost sm hide-m" href="${ins ? '#pricing' : '#suite'}">Pricing</a>
+  <a class="btn ghost sm hide-m" href="${ins ? '#pricing' : `#${BID}`}">Pricing</a>
   ${cta}
 </header>`;
 }
@@ -154,7 +157,7 @@ function footer(up, privacyHash = '') {
   return `<footer class="afoot">
   <nav aria-label="More">
     <a href="${up}apps/">All apps</a>
-    <a href="${up}apps/#suite">Syfer Suite</a>
+    <a href="${up}apps/#${BID}">${BUNDLE}</a>
     <a href="${up}ai/">AI Cheat Code</a>
     <a href="${up}apps/privacy/${privacyHash}">Privacy</a>
     <a href="${up}apps/terms/">Terms</a>
@@ -174,10 +177,10 @@ const toggle = `<div class="plans" role="group" aria-label="Billing">
     </div>`;
 
 function suiteBand(up) {
-  return `<a class="suite-band" href="${up}apps/#suite" data-reveal>
+  return `<a class="suite-band" href="${up}apps/#${BID}" data-reveal>
       <span class="sb-m">${ORDER.map((id) => mascot(id)).join('')}</span>
-      <span class="sb-t"><b>Want all five? Get the Syfer Suite.</b><span>Every app, Pro, for ${both(`${money(C.suite.monthly)} a month`, `${money(C.suite.lifetime)} once`)}. That’s ${both(SAVE.monthly, SAVE.lifetime)}% off.</span></span>
-      <span class="sb-a">See the Suite <span class="a">→</span></span>
+      <span class="sb-t"><b>Want all five? Get ${BUNDLE}.</b><span>Every app, Pro, for ${both(`${money(C.suite.monthly)} a month`, `${money(C.suite.lifetime)} once`)}. That’s ${both(SAVE.monthly, SAVE.lifetime)}% off.</span></span>
+      <span class="sb-a">See ${BUNDLE} <span class="a">→</span></span>
     </a>`;
 }
 
@@ -190,7 +193,7 @@ function more(up, current) {
         (id) => `<a class="mcard t-${id}" href="${up}${id}/">${mascot(id)}<span class="t"><b>${C.apps[id].name}</b><span>${esc(C.apps[id].tagline)}</span></span><span class="arr">→</span></a>`,
       )
       .join('')}</div>
-    <p class="more-note">Every app is free to start. <a href="${up}apps/#suite">All five, Pro, from ${money(C.suite.monthly)}/month →</a></p>
+    <p class="more-note">Every app is free to start. <a href="${up}apps/#${BID}">All five, Pro, from ${money(C.suite.monthly)}/month →</a></p>
   </section>`;
 }
 
@@ -311,7 +314,7 @@ ${footer(up, `#${id}`)}
 `;
 }
 
-// ---------- the hub: every app and the Suite
+// ---------- the hub: every app and the bundle
 function hubPage() {
   const up = '../';
   const url = `${ORIGIN}/apps/`;
@@ -327,7 +330,7 @@ function hubPage() {
   const rows = ORDER.map((id) => `<li class="t-${id}">${mascot(id)}<span><b>${C.apps[id].name} Pro</b><small>${esc(C.apps[id].pro[0])}</small></span></li>`).join('');
   const faq = [
     ['What’s free?', 'Every app has a free plan with no time limit and no card. Pro removes the daily limits and unlocks the extras listed on each app’s page.'],
-    ['Does one key unlock every app?', `A Suite key does: all five apps, Pro, including any app you install later. A single-app key unlocks that app.`],
+    ['Does one key unlock every app?', `A ${BUNDLE} key does: all five apps, Pro, including any app you install later. A single-app key unlocks that app.`],
     ['Is the code public?', 'Yes. Every app’s code is on GitHub under the PolyForm Noncommercial license, so you can read exactly what it does. Developers can run it unpacked for free, for their own use. The Chrome Web Store version is the easy way, and Pro keeps the apps going.'],
     ['Do the apps collect my data?', 'No. They run in your browser, with no account, no analytics and no trackers. The privacy page lists what each app talks to.'],
     ['How do I cancel?', 'Monthly plans cancel anytime from the link in your Stripe receipt, and Pro stays on until the end of the period you paid for. Lifetime is paid once.'],
@@ -345,21 +348,21 @@ ${bar(up, null, null)}
     <p class="sub">${HUB.sub}</p>
     <div class="cta">
       <a class="btn primary buzz shine" href="#apps">Browse the apps <span class="a">↓</span></a>
-      <a class="btn ghost" href="#suite">Get the Suite <span class="a">→</span></a>
+      <a class="btn ghost" href="#${BID}">Get ${BUNDLE} <span class="a">→</span></a>
     </div>
   </section>
 
   <section class="sec" id="apps"><div class="appcards">${cards}</div></section>
 
-  <section class="sec pricing" id="suite" data-plan="monthly">
-    <div class="sh"><span class="kicker">Syfer Suite</span><h2>Every app. Every Pro feature. <em>One key.</em></h2></div>
+  <section class="sec pricing" id="${BID}" data-plan="monthly">
+    <div class="sh" id="pricing"><span class="kicker"${BID === 'suite' ? '' : ' id="suite"'}>${BUNDLE}</span><h2>Every app. Every Pro feature. <em>One key.</em></h2></div>
     ${toggle}
     <div class="suite-card" data-reveal>
       <div class="sc-l">
-        <span class="tn">Syfer Suite</span>
+        <span class="tn">${BUNDLE}</span>
         <div class="price">${both(`<b>${money(C.suite.monthly)}</b><small>/ month</small>`, `<b>${money(C.suite.lifetime)}</b><small>once</small>`)}</div>
         <p class="pnote">${both(`Separately: ${money(sum('monthly'))} a month. You save ${SAVE.monthly}%.`, `Separately: ${money(sum('lifetime'))}. You save ${SAVE.lifetime}%.`)}</p>
-        ${proLink('suite', 'Get the Syfer Suite', 'btn invert shine', '#suite')}
+        ${proLink('suite', `Get ${BUNDLE}`, 'btn invert shine', `#${BID}`)}
         <p class="secure">${icon('lock')}Secure checkout by Stripe. One key for all five apps.</p>
       </div>
       <ul class="sc-r">${rows}</ul>
@@ -369,7 +372,7 @@ ${bar(up, null, null)}
   <section class="sec">
     <div class="sh"><span class="kicker">How Pro works</span><h2>Pay once with Stripe. <em>Pro everywhere.</em></h2></div>
     <ol class="how">
-      <li data-reveal><span class="num">01</span><b>Pick a plan</b><p>Monthly or lifetime, one app or the Suite. Card or wallet, through Stripe.</p></li>
+      <li data-reveal><span class="num">01</span><b>Pick a plan</b><p>Monthly or lifetime, one app or all five with ${BUNDLE}. Card or wallet, through Stripe.</p></li>
       <li data-reveal><span class="num">02</span><b>Get your key</b><p>It shows up right after payment, and the page hands it to your apps by itself when it can.</p></li>
       <li data-reveal><span class="num">03</span><b>Use it everywhere</b><p>Signed in to Chrome? The key follows you to your other computers.</p></li>
     </ol>
@@ -385,7 +388,7 @@ ${bar(up, null, null)}
     <h2>Start free. <em>Win on X.</em></h2>
     <p>Five apps, each free to start. All five, Pro, from ${money(C.suite.monthly)} a month.</p>
     <div class="cta">
-      <a class="btn invert ring shine" href="#suite">Get the Suite <span class="a">→</span></a>
+      <a class="btn invert ring shine" href="#${BID}">Get ${BUNDLE} <span class="a">→</span></a>
       <a class="btn line" href="#apps">Browse the apps</a>
     </div>
   </section>
@@ -403,7 +406,7 @@ function welcomePage() {
   const connect = C.api ? C.api : "'none'";
   return `${head({ title: 'Welcome to Pro · Syfer apps', desc: 'Your Syfer Pro key.', up, noindex: true, connect, favicon: `${up}face.webp`, scripts: [`${up}apps/apps.js?v=${V.js}`] })}
 <body class="apps t-suite">
-${bar(up, null, null).replace('href="#suite">Get the Suite', `href="${up}apps/">All apps`).replace(/<a class="btn ghost sm hide-m"[^>]*>Pricing<\/a>/, '')}
+${bar(up, null, null).replace(`href="#${BID}">Get ${BUNDLE}`, `href="${up}apps/">All apps`).replace(/<a class="btn ghost sm hide-m"[^>]*>Pricing<\/a>/, '')}
 <main class="welcome">
   <section class="wc" id="wc" data-state="loading">
     <div class="mrow">${ORDER.map((id) => `<span class="t-${id}" data-app="${id}">${mascot(id)}</span>`).join('')}</div>
@@ -469,7 +472,7 @@ function docPage(slug, title, desc, body) {
   const up = '../../';
   return `${head({ title: `${title} · Syfer apps`, desc, url: `${ORIGIN}/apps/${slug}/`, image: `${ORIGIN}/apps/og.png`, imageAlt: 'Syfer apps', up, favicon: `${up}face.webp`, scripts: [`${up}apps/apps.js?v=${V.js}`] })}
 <body class="apps t-suite">
-${bar(up, null, null).replace('href="#suite">Get the Suite', `href="${up}apps/#suite">Get the Suite`).replace(/<a class="btn ghost sm hide-m"[^>]*>Pricing<\/a>/, `<a class="btn ghost sm hide-m" href="${up}apps/">All apps</a>`)}
+${bar(up, null, null).replace(`href="#${BID}">Get ${BUNDLE}`, `href="${up}apps/#${BID}">Get ${BUNDLE}`).replace(/<a class="btn ghost sm hide-m"[^>]*>Pricing<\/a>/, `<a class="btn ghost sm hide-m" href="${up}apps/">All apps</a>`)}
 <main class="doc">
   <h1>${title}</h1>
   <p class="upd">Last updated ${UPDATED}</p>
@@ -516,7 +519,7 @@ function termsPage() {
   <h2>Pro</h2>
   <ul>
     <li><b>Monthly</b> renews every month until you cancel, from the link in your Stripe receipt. Pro stays on until the end of the period you paid for.</li>
-    <li><b>Lifetime</b> is paid once and unlocks that app’s Pro, or every app’s with the Suite, for as long as the app exists.</li>
+    <li><b>Lifetime</b> is paid once and unlocks that app’s Pro, or every app’s with ${BUNDLE}, for as long as the app exists.</li>
     <li>Your key is for you. Sharing or reselling it isn’t allowed, and a key that’s abused can be revoked.</li>
     <li>Pro is digital content you get right away: by checking out, you ask for it to start immediately and, where the law allows, you waive the 14-day withdrawal right. If something’s wrong, write to <a href="https://x.com/0xSyfer" target="_blank" rel="noopener noreferrer">@0xSyfer</a>.</li>
     <li>Prices are in US dollars. Taxes may apply depending on where you live.</li>
@@ -586,7 +589,7 @@ const HOME_SUB = { aurora: 'AI agent for X', flock: 'Crypto cult radar', snip: '
   const mark = /(<!-- apps:start[^>]*-->)[\s\S]*?(<!-- apps:end -->)/;
   if (!mark.test(home)) throw new Error('index.html lost its <!-- apps:start --> / <!-- apps:end --> markers');
   const cards = ORDER.map((id) => `<a class="card app" href="${id}/"><img class="mc" src="apps/mascots/${id}.svg" alt="" width="34" height="34"><span class="t"><span class="n">${C.apps[id].name}</span><span class="s">${HOME_SUB[id]}</span></span><span class="arr">→</span></a>`);
-  cards.push(`<a class="card app suite" href="apps/#suite"><span class="stack">${ORDER.map((id) => `<img src="apps/mascots/${id}.svg" alt="" width="22" height="22">`).join('')}</span><span class="t"><span class="n">Syfer Suite</span><span class="s">All Pro · ${money(C.suite.monthly)}/mo</span></span><span class="arr">→</span></a>`);
+  cards.push(`<a class="card app suite" href="apps/#${BID}"><span class="stack">${ORDER.map((id) => `<img src="apps/mascots/${id}.svg" alt="" width="22" height="22">`).join('')}</span><span class="t"><span class="n">${BUNDLE}</span><span class="s">All Pro · ${money(C.suite.monthly)}/mo</span></span><span class="arr">→</span></a>`);
   const block = `<section class="block">
     <div class="shead"><h2>Apps</h2><span class="new">New</span><span class="ln"></span><a class="all" href="apps/">All apps →</a></div>
     <div class="grid two">

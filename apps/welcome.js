@@ -44,7 +44,7 @@
   function done(r) {
     var suite = r.app === 'suite';
     var app = S.apps[r.app];
-    var name = suite ? 'the Syfer Suite' : (app ? app.name + ' Pro' : 'Pro');
+    var name = suite ? ((S.suite && S.suite.name) || 'Pro') : (app ? app.name + ' Pro' : 'Pro');
     state('done', 'Welcome to ' + name + '!', r.plan === 'lifetime' ? 'Lifetime: it’s yours for good.' : 'Monthly: it renews by itself. Cancel anytime from your Stripe receipt.');
     $('key').textContent = r.key;
     $('keybox').hidden = false;
