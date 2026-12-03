@@ -62,11 +62,14 @@
     clearTimeout(toastTimer);
     toastTimer = setTimeout(function () { toastEl.hidden = true; }, 5200);
   }
+  // Also when Syfer Pay sends a visitor back (?soon=1): it does that for an app not on the Chrome Web Store yet.
   function soon() {
+    var text = 'Pro opens when the app is on the Chrome Web Store. Follow @0xSyfer on X for launch day.';
     document.addEventListener('click', function (e) {
       var a = e.target.closest && e.target.closest('a[data-soon]');
-      if (a) toast('Pro opens with the Chrome Web Store launch. The free plan is ready now.');
+      if (a) toast(a.getAttribute('data-soon') || text);
     });
+    if (/[?&]soon=1(&|$)/.test(location.search)) setTimeout(function () { toast(text); }, 400);
   }
 
   // Phones: a small bar with the price once the hero is out of sight (and the pricing isn't on screen).

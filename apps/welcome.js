@@ -60,6 +60,7 @@
   function activate(ids, key) {
     var list = $('activ');
     var canTalk = !!(window.chrome && chrome.runtime && chrome.runtime.sendMessage);
+    var listed = Object.keys(S.apps).some(function (k) { return S.apps[k].store; });
     list.hidden = false;
     ids.forEach(function (id) {
       var app = S.apps[id];
@@ -79,6 +80,8 @@
         st.textContent = text;
         $('manual').hidden = false;
       }
+      // An app not on the Chrome Web Store yet, while others are: nothing to paste, the key turns it on when it lands.
+      if (!app.store && listed) return void (st.textContent = 'Coming soon: this key turns it on');
       if (!app.extensionId || !canTalk) return manual('Paste the key in ' + app.name);
       st.textContent = 'Activating…';
       try {

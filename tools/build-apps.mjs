@@ -45,6 +45,22 @@ const sum = (k) => ORDER.reduce((t, id) => t + C.apps[id][k], 0);
 const BUNDLE = C.suite.name;
 const BID = BUNDLE.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const SAVE = { monthly: Math.round((1 - C.suite.monthly / sum('monthly')) * 100), lifetime: Math.round((1 - C.suite.lifetime / sum('lifetime')) * 100) };
+// Once some apps are on the Chrome Web Store, the bundle copy names the ones still on their way (no `store` link yet).
+const andList = (w) => (w.length < 3 ? w.join(' and ') : `${w.slice(0, -1).join(', ')} and ${w[w.length - 1]}`);
+// Apps on the Chrome Web Store have a `store` link. Before the first one lands, the whole site says "coming soon"
+// and sells nothing; after, only the apps still on their way do.
+const FOLLOW = 'https://x.com/0xSyfer';
+const LISTED = ORDER.filter((id) => C.apps[id].store);
+const PRELAUNCH = !LISTED.length;
+const COMING_IDS = ORDER.filter((id) => !C.apps[id].store);
+const COMING = LISTED.length ? COMING_IDS.map((id) => C.apps[id].name) : [];
+const soonMsg = (app) =>
+  PRELAUNCH || app === 'suite'
+    ? 'Coming soon to the Chrome Web Store. Follow @0xSyfer on X for launch day.'
+    : `${C.apps[app].name} Pro opens when ${C.apps[app].name} lands on the Chrome Web Store. Follow @0xSyfer on X to know when.`;
+const COMING_NOTE = COMING.length
+  ? `${andList(COMING)} ${COMING.length > 1 ? 'arrive' : 'arrives'} on the Chrome Web Store soon: the same key turns ${COMING.length > 1 ? 'them' : 'it'} on.`
+  : '';
 
 // ---------- mascots: the apps' own icons, copied next to the site so it builds without the app folders
 const MASCOT_SRC = { aurora: 'Aurora/icons/icon.svg', flock: 'Flock/icons/icon.svg', snip: 'Snip/icons/icon.svg', sniff: 'Sniff/icons/icon.svg', pyre: 'Pyre/web/favicon.svg' };
@@ -80,13 +96,22 @@ const icon = (n, cls = 'ic') => `<svg class="${cls}" viewBox="0 0 24 24" aria-hi
 function install(id) {
   const a = C.apps[id];
   if (a.store) return { href: a.store, label: 'Add to Chrome, free', short: 'Add to Chrome', note: '' };
-  return { href: a.repo, label: 'Get it free', short: 'Get it free', note: 'Coming soon to the Chrome Web Store. Developers can load it from GitHub today.' };
+  const out = ' target="_blank" rel="noopener noreferrer"';
+  return {
+    href: FOLLOW,
+    label: 'Coming soon · Follow for launch',
+    short: 'Coming soon',
+    note: `Coming soon to the Chrome Web Store. Follow <a href="${FOLLOW}"${out}>@0xSyfer</a> for launch day. Developers can load it early from <a href="${a.repo}"${out}>GitHub</a>.`,
+  };
 }
 const ext = (href) => (/^https?:/.test(href) && !href.startsWith(ORIGIN) ? ' target="_blank" rel="noopener noreferrer"' : '');
 const checkout = (app, plan) => (C.api ? `${C.api}/checkout?app=${encodeURIComponent(app)}&plan=${plan}` : null);
-function proLink(app, label, cls, fallback) {
-  const m = checkout(app, 'monthly');
-  if (!m) return `<a class="${cls}" href="${fallback}" data-soon>${label} <span class="a">→</span></a>`;
+function proLink(app, label, cls, fallback, soonLabel = label) {
+  // An app still on its way to the Chrome Web Store sells no Pro of its own yet, and the bundle waits for the first
+  // app: the button says so, and a click explains why.
+  const closed = app === 'suite' ? PRELAUNCH : COMING_IDS.includes(app);
+  const m = closed ? null : checkout(app, 'monthly');
+  if (!m) return `<a class="${cls}" href="${fallback}" data-soon="${esc(soonMsg(app))}">${closed ? soonLabel : label} <span class="a">→</span></a>`;
   return `<a class="${cls}" href="${esc(m)}" data-checkout data-monthly="${esc(m)}" data-lifetime="${esc(checkout(app, 'lifetime'))}">${label} <span class="a">→</span></a>`;
 }
 
@@ -280,7 +305,7 @@ ${bar(up, id, ins)}
         <p class="pnote">${both(`About ${perDay} a day. Cancel anytime.`, `Yours for good. Pays for itself in ${payback} months.`)}</p>
         <p class="plus">Everything in Free, plus:</p>
         ${ticks(P.pro)}
-        ${proLink(id, `Get ${P.name} Pro`, 'btn invert brand shine', '#pricing')}
+        ${proLink(id, `Get ${P.name} Pro`, 'btn invert brand shine', '#pricing', `${P.name} Pro · coming soon`)}
         <p class="secure">${icon('lock')}Secure checkout by Stripe. Your key shows up right after payment.</p>
       </div>
     </div>
@@ -324,13 +349,13 @@ function hubPage() {
       <span class="ac-top">${mascot(id)}<span><b>${P.name}</b><small>${esc(APPS[id].eyebrow.split('·')[1] || '').trim()}</small></span></span>
       <p>${esc(P.tagline)}</p>
       ${ticks(P.free.slice(0, 3), 'ticks sm')}
-      <span class="ac-foot"><span>Free · Pro from ${money(P.monthly)}/mo</span><span class="arr">→</span></span>
+      <span class="ac-foot"><span>${P.store ? 'Free' : 'Coming soon'} · Pro from ${money(P.monthly)}/mo</span><span class="arr">→</span></span>
     </a>`;
   }).join('');
   const rows = ORDER.map((id) => `<li class="t-${id}">${mascot(id)}<span><b>${C.apps[id].name} Pro</b><small>${esc(C.apps[id].pro[0])}</small></span></li>`).join('');
   const faq = [
     ['What’s free?', 'Every app has a free plan with no time limit and no card. Pro removes the daily limits and unlocks the extras listed on each app’s page.'],
-    ['Does one key unlock every app?', `A ${BUNDLE} key does: all five apps, Pro, including any app you install later. A single-app key unlocks that app.`],
+    ['Does one key unlock every app?', `A ${BUNDLE} key does: all five apps, Pro, including any app you install later. A single-app key unlocks that app.${COMING_NOTE ? ` ${COMING_NOTE}` : ''}`],
     ['Is the code public?', 'Yes. Every app’s code is on GitHub under the PolyForm Noncommercial license, so you can read exactly what it does. Developers can run it unpacked for free, for their own use. The Chrome Web Store version is the easy way, and Pro keeps the apps going.'],
     ['Do the apps collect my data?', 'No. They run in your browser, with no account, no analytics and no trackers. The privacy page lists what each app talks to.'],
     ['How do I cancel?', 'Monthly plans cancel anytime from the link in your Stripe receipt, and Pro stays on until the end of the period you paid for. Lifetime is paid once.'],
@@ -343,7 +368,7 @@ ${bar(up, null, null)}
 <main>
   <section class="ah hub">
     <div class="mrow">${ORDER.map((id) => `<a class="t-${id}" href="${up}${id}/" title="${C.apps[id].name}">${mascot(id)}</a>`).join('')}</div>
-    <span class="eyebrow">Syfer apps · Chrome extensions for X</span>
+    <span class="eyebrow">Syfer apps · ${PRELAUNCH ? 'Coming soon to Chrome' : 'Chrome extensions for X'}</span>
     <h1>${HUB.h1}</h1>
     <p class="sub">${HUB.sub}</p>
     <div class="cta">
@@ -362,8 +387,9 @@ ${bar(up, null, null)}
         <span class="tn">${BUNDLE}</span>
         <div class="price">${both(`<b>${money(C.suite.monthly)}</b><small>/ month</small>`, `<b>${money(C.suite.lifetime)}</b><small>once</small>`)}</div>
         <p class="pnote">${both(`Separately: ${money(sum('monthly'))} a month. You save ${SAVE.monthly}%.`, `Separately: ${money(sum('lifetime'))}. You save ${SAVE.lifetime}%.`)}</p>
-        ${proLink('suite', `Get ${BUNDLE}`, 'btn invert shine', `#${BID}`)}
+        ${proLink('suite', `Get ${BUNDLE}`, 'btn invert shine', `#${BID}`, `${BUNDLE} · coming soon`)}
         <p class="secure">${icon('lock')}Secure checkout by Stripe. One key for all five apps.</p>
+        ${COMING_NOTE ? `<p class="pnote">${COMING_NOTE}</p>` : ''}
       </div>
       <ul class="sc-r">${rows}</ul>
     </div>
@@ -591,7 +617,7 @@ const HOME_SUB = { aurora: 'AI agent for X', flock: 'Crypto cult radar', snip: '
   const cards = ORDER.map((id) => `<a class="card app" href="${id}/"><img class="mc" src="apps/mascots/${id}.svg" alt="" width="34" height="34"><span class="t"><span class="n">${C.apps[id].name}</span><span class="s">${HOME_SUB[id]}</span></span><span class="arr">→</span></a>`);
   cards.push(`<a class="card app suite" href="apps/#${BID}"><span class="stack">${ORDER.map((id) => `<img src="apps/mascots/${id}.svg" alt="" width="22" height="22">`).join('')}</span><span class="t"><span class="n">${BUNDLE}</span><span class="s">All Pro · ${money(C.suite.monthly)}/mo</span></span><span class="arr">→</span></a>`);
   const block = `<section class="block">
-    <div class="shead"><h2>Apps</h2><span class="new">New</span><span class="ln"></span><a class="all" href="apps/">All apps →</a></div>
+    <div class="shead"><h2>Apps</h2><span class="new">${PRELAUNCH ? 'Soon' : 'New'}</span><span class="ln"></span><a class="all" href="apps/">All apps →</a></div>
     <div class="grid two">
       ${cards.join('\n      ')}
     </div>

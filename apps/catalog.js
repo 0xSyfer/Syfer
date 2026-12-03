@@ -1,8 +1,13 @@
 /* Written by syfer-pay/scripts/configure-apps.mjs from syfer-pay/catalog.json: edit that file instead. */
 window.SYFER = {
   "site": "https://syfer.fun",
-  "api": null,
-  "publicKey": null,
+  "api": "https://syfer-pay.0xsyfer.workers.dev",
+  "publicKey": {
+    "kty": "EC",
+    "crv": "P-256",
+    "x": "OCsvBDplqDr18yH7I-JCHzfblOgvfhHvZdPSPQJ9Kyk",
+    "y": "lMfkn4U-8QpWBIj7o58JPsP32A0j7oWBWkbYw0fW62s"
+  },
   "suite": {
     "name": "Fusion",
     "tagline": "Every Syfer app, Pro, one price.",
@@ -43,7 +48,7 @@ window.SYFER = {
       ],
       "repo": "https://github.com/0xSyfer/Aurora",
       "store": null,
-      "extensionId": null
+      "extensionId": "kdafjnanmmneifepbaakpojagjooomeo"
     },
     "flock": {
       "name": "Flock",
@@ -79,7 +84,7 @@ window.SYFER = {
       ],
       "repo": "https://github.com/0xSyfer/Flock",
       "store": null,
-      "extensionId": null
+      "extensionId": "eiellcpnenelcooihndembhafmpncmhm"
     },
     "snip": {
       "name": "Snip",
@@ -115,7 +120,7 @@ window.SYFER = {
       ],
       "repo": "https://github.com/0xSyfer/Snip",
       "store": null,
-      "extensionId": null
+      "extensionId": "fmoamnbgdkhhodcenodclojpalijcjpb"
     },
     "sniff": {
       "name": "Sniff",
