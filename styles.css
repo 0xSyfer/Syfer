@@ -65,6 +65,10 @@ h1 em{font-style:normal;color:var(--faint)}
 .btn.ghost{background:#fff;color:var(--ink);border-color:var(--line2)}
 .btn.ghost:hover{border-color:var(--ink);transform:translateY(-2px)}
 .btn.sm{padding:9px 15px;font-size:13px;border-radius:10px}
+.btn.pump{background:#86efac;color:var(--ink);border-color:#5ed98f;--shine:rgba(255,255,255,.6)}
+.btn.pump:hover{transform:translateY(-2px);box-shadow:0 10px 26px -12px rgba(34,150,85,.65)}
+.btn .pi{width:18px;height:18px;flex:0 0 18px}
+[hidden]{display:none!important}
 
 section.block{padding-bottom:40px}
 .shead{display:flex;align-items:baseline;gap:12px;margin:0 2px 16px}
@@ -212,3 +216,8 @@ footer{border-top:1px solid var(--line);text-align:center;padding:26px 0 40px;
 .card.app .stack{display:flex;flex:0 0 auto}
 .card.app .stack img{width:20px;height:20px;margin-left:-9px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.4))}
 .card.app .stack img:first-child{margin-left:0}
+/* pump.fun CTA: its own full row on phones, the two other buttons share the row below */
+@media(max-width:520px){
+  .hero .cta{flex-wrap:wrap}
+  .hero .cta .btn.pump{flex:1 0 100%;justify-content:center}
+}
