@@ -17,9 +17,10 @@ const SOCIALS = [
   // { key: 'ig', name: 'Instagram', sub: '@0xSyfer',      url: 'https://www.instagram.com/0xsyfer/' },
   // { key: 'tt', name: 'TikTok',   sub: '@0xSyfer',       url: 'https://www.tiktok.com/@0xsyfer' },
   // { key: 'th', name: 'Threads',  sub: '@0xSyfer',       url: 'https://www.threads.com/@0xsyfer', mHide: true },
-  // { key: 'gh', name: 'GitHub',   sub: '0xSyfer', url: 'https://github.com/0xSyfer' }
+  { key: 'gh', name: 'GitHub',   sub: '0xSyfer', url: 'https://github.com/0xSyfer', barOnly: true }
 ];
 // mHide: icon hidden in the header on phones (still listed in the Socials section).
+// barOnly: icon in the header only, not in the Socials section.
 
 const TRADING = [
   { key: 'pump', name: 'Pump.fun', sub: 'Ape the next runner', url: 'https://pump.fun/profile/Syfr' },
@@ -117,7 +118,7 @@ function liveDock() {
 function init() {
   liveDock();
   renderBarSocials('bar-socials', SOCIALS);
-  renderCards('socials', SOCIALS);
+  renderCards('socials', SOCIALS.filter(function (s) { return !s.barOnly; }));
   renderCards('trading', TRADING);
 
   const codeBtn = document.getElementById('code');

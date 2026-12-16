@@ -270,7 +270,7 @@ footer{border-top:1px solid var(--line);text-align:center;padding:26px 0 40px;
 
 /* Home: receipts tape (real calls, tilted black band that scrolls; hover pauses it) */
 html,body{overflow-x:clip}
-.receipts{margin:26px 0 40px}
+.receipts{margin:0 0 40px}
 .tape{position:relative;width:100vw;margin-left:calc(50% - 50vw);padding:14px 0;background:var(--ink);color:#fff;overflow:hidden;
   transform:rotate(-2deg);box-shadow:0 22px 44px -24px rgba(11,11,13,.7)}
 .tape .track{display:flex;width:max-content;animation:tape 34s linear infinite}
