@@ -281,6 +281,7 @@ html,body{overflow-x:clip}
 .tape .grp{display:flex;gap:12px;padding-right:12px}
 .chip{display:inline-flex;align-items:center;gap:11px;padding:9px 16px;white-space:nowrap;border:1px solid rgba(255,255,255,.14);
   border-radius:12px;background:rgba(255,255,255,.04);transition:border-color .2s,background .2s}
+.chip.win{border-color:rgba(134,239,172,.55);background:rgba(134,239,172,.1)}
 .chip:hover{border-color:#86efac;background:rgba(134,239,172,.08)}
 .chip b{font-family:var(--disp);font-size:15px;font-weight:700;letter-spacing:-.01em}
 .chip em{font-style:normal;font-family:var(--disp);font-weight:700;font-size:24px;line-height:1;letter-spacing:-.04em;color:#86efac}
