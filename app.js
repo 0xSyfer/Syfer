@@ -22,9 +22,9 @@ const SOCIALS = [
 // mHide: icon hidden in the header on phones (still listed in the Socials section).
 
 const TRADING = [
-  { key: 'pump', name: 'Pump.fun', sub: 'Launch & ape', url: 'https://pump.fun' },
-  { key: 'ax',   name: 'Axiom',    sub: 'Axiom.trade',  url: 'https://axiom.trade' },
-  { key: 'term', name: 'Terminal', sub: 'Execution',    url: '#' }
+  { key: 'pump', name: 'Pump.fun', sub: 'Ape the next runner', url: 'https://pump.fun/profile/syfr' },
+  { key: 'ax',   name: 'Axiom',    sub: 'Snipe faster · code SYFR', url: 'https://axiom.trade' },
+  // { key: 'term', name: 'Terminal', sub: 'Execution',    url: '#' }  (hidden until it has a real link)
 ];
 
 const REFERRAL_CODE = 'SYFR';
