@@ -222,3 +222,31 @@ footer{border-top:1px solid var(--line);text-align:center;padding:26px 0 40px;
   .hero .cta{flex-wrap:wrap}
   .hero .cta .btn.pump{flex:1 0 100%;justify-content:center}
 }
+
+/* Home: live on Pump.fun (pill, avatar ring + tag, phone dock) */
+.promo.live .new{display:inline-flex;align-items:center;gap:6px;background:#86efac;color:var(--ink)}
+.promo.live .new .dot{width:6px;height:6px;border-radius:50%;background:#16a34a;animation:gpulse 1.4s infinite}
+@keyframes gpulse{0%{box-shadow:0 0 0 0 rgba(22,163,74,.5)}70%{box-shadow:0 0 0 6px rgba(22,163,74,0)}100%{box-shadow:0 0 0 0 rgba(22,163,74,0)}}
+.av-live{position:relative;display:block;width:112px;height:112px;margin:0 auto 26px;border-radius:50%}
+.av-live .avatar{display:block;margin:0;border:3px solid #86efac;--ring:rgba(34,197,94,.45)}
+.av-live .tag{position:absolute;left:50%;bottom:-9px;transform:translateX(-50%);font-family:var(--mono);font-size:9.5px;
+  font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);background:#86efac;border:2px solid #fff;
+  border-radius:7px;padding:2px 7px 2px 9px}
+.av-live:hover .avatar{transform:scale(1.03)}
+.av-live .avatar{transition:transform .25s ease}
+.hdock{display:none}
+@media(max-width:640px){
+  .hdock{position:fixed;z-index:30;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));
+    display:flex;align-items:center;gap:11px;padding:9px 9px 9px 10px;border:1px solid var(--line2);border-radius:16px;
+    background:rgba(255,255,255,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+    box-shadow:0 18px 40px -18px rgba(11,11,13,.5);transform:translateY(160%);visibility:hidden;
+    transition:transform .5s cubic-bezier(.2,.7,.2,1),visibility 0s linear .5s}
+  .hdock.show{transform:none;visibility:visible;transition:transform .5s cubic-bezier(.2,.7,.2,1),visibility 0s}
+  .hdock img{width:38px;height:38px;border-radius:50%;object-fit:cover;border:2px solid #86efac;flex:0 0 38px}
+  .hdock-t{display:flex;flex-direction:column;min-width:0;margin-right:auto}
+  .hdock-t b{font-family:var(--disp);font-size:15px;letter-spacing:-.01em;color:var(--ink)}
+  .hdock-t span{font-family:var(--mono);font-size:10px;letter-spacing:.04em;color:var(--faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .hdock .btn{gap:7px}
+  .hdock .btn .pi{width:15px;height:15px;flex-basis:15px}
+  body:has(.hdock) footer{padding-bottom:100px}
+}

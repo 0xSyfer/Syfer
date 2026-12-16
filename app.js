@@ -102,7 +102,20 @@ function flash(el, message) {
   }, 1300);
 }
 
+// Home, phones: the "Syfer is live" bar slides in once the hero Pump.fun button scrolls away.
+function liveDock() {
+  const bar = document.getElementById('hdock');
+  const cta = document.querySelector('.hero .btn.pump');
+  if (!bar || !cta || !('IntersectionObserver' in window)) return;
+  new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      bar.classList.toggle('show', !e.isIntersecting && e.boundingClientRect.top < 0);
+    });
+  }, { rootMargin: '-64px 0px 0px 0px' }).observe(cta);
+}
+
 function init() {
+  liveDock();
   renderBarSocials('bar-socials', SOCIALS);
   renderCards('socials', SOCIALS);
   renderCards('trading', TRADING);
