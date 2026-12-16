@@ -13,7 +13,7 @@ const ICONS = {
 const SOCIALS = [
   { key: 'x',  name: 'Twitter',  sub: '@0xSyfer',       url: 'https://x.com/0xSyfer' },
   { key: 'tg', name: 'Telegram', sub: '@Syferski',      url: 'https://t.me/syferski' },
-  { key: 'pump', name: 'Pump.fun', sub: '@Syfr',        url: 'https://pump.fun/profile/syfr' },
+  { key: 'pump', name: 'Pump.fun', sub: '@Syfr',        url: 'https://pump.fun/profile/Syfr' },
   // { key: 'ig', name: 'Instagram', sub: '@0xSyfer',      url: 'https://www.instagram.com/0xsyfer/' },
   // { key: 'tt', name: 'TikTok',   sub: '@0xSyfer',       url: 'https://www.tiktok.com/@0xsyfer' },
   // { key: 'th', name: 'Threads',  sub: '@0xSyfer',       url: 'https://www.threads.com/@0xsyfer', mHide: true },
@@ -22,7 +22,7 @@ const SOCIALS = [
 // mHide: icon hidden in the header on phones (still listed in the Socials section).
 
 const TRADING = [
-  { key: 'pump', name: 'Pump.fun', sub: 'Ape the next runner', url: 'https://pump.fun/profile/syfr' },
+  { key: 'pump', name: 'Pump.fun', sub: 'Ape the next runner', url: 'https://pump.fun/profile/Syfr' },
   { key: 'ax',   name: 'Axiom',    sub: 'Snipe faster · code SYFR', url: 'https://axiom.trade' },
   // { key: 'term', name: 'Terminal', sub: 'Execution',    url: '#' }  (hidden until it has a real link)
 ];
