@@ -270,10 +270,7 @@ footer{border-top:1px solid var(--line);text-align:center;padding:26px 0 40px;
 
 /* Home: receipts tape (real calls, tilted black band that scrolls; hover pauses it) */
 html,body{overflow-x:clip}
-.receipts{margin:10px 0 40px}
-.rhead{display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:16px;font-family:var(--mono);font-size:10.5px;
-  letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
-.rhead .dot{width:7px;height:7px;border-radius:50%;background:#16a34a;animation:gpulse 1.4s infinite}
+.receipts{margin:26px 0 40px}
 .tape{position:relative;width:100vw;margin-left:calc(50% - 50vw);padding:14px 0;background:var(--ink);color:#fff;overflow:hidden;
   transform:rotate(-2deg);box-shadow:0 22px 44px -24px rgba(11,11,13,.7)}
 .tape .track{display:flex;width:max-content;animation:tape 34s linear infinite}
@@ -288,7 +285,6 @@ html,body{overflow-x:clip}
 .chip span{font-family:var(--mono);font-size:10.5px;color:rgba(255,255,255,.55)}
 @keyframes tape{to{transform:translateX(-50%)}}
 @media(max-width:400px){
-  .rhead{font-size:9.5px;letter-spacing:.1em}
   .tape{transform:rotate(-3deg)}
   .chip em{font-size:21px}
 }
