@@ -139,12 +139,32 @@ function telegramDirect() {
   });
 }
 
-// Home: the tab title calls the visitor back while they are on another tab.
+// Home: while the visitor is on another tab, the title says "Syfer is live" and the tab icon
+// blinks between the face and the face with a green live dot.
 function tabTitle() {
   if (!document.getElementById('hdock')) return;
   const base = document.title;
+  const icon = document.querySelector('link[rel="icon"]');
+  const face = icon ? icon.getAttribute('href') : null;
+  const live = new Image();
+  live.src = 'face-live.png';
+  let blink = null, on = false;
   document.addEventListener('visibilitychange', function () {
-    document.title = document.hidden ? 'Syfer is live' : base;
+    if (document.hidden) {
+      document.title = 'Syfer is live';
+      if (icon && !blink) {
+        blink = setInterval(function () {
+          on = !on;
+          icon.setAttribute('href', on ? 'face-live.png' : face);
+        }, 1000);
+      }
+    } else {
+      document.title = base;
+      clearInterval(blink);
+      blink = null;
+      on = false;
+      if (icon) icon.setAttribute('href', face);
+    }
   });
 }
 
