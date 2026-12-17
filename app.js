@@ -121,15 +121,16 @@ function init() {
   renderCards('socials', SOCIALS.filter(function (s) { return !s.barOnly; }));
   renderCards('trading', TRADING);
 
-  const codeBtn = document.getElementById('code');
-  if (codeBtn) {
-    codeBtn.addEventListener('click', function () {
-      copyText(codeBtn.dataset.code || REFERRAL_CODE).then(
-        function () { flash(codeBtn, 'copied ✓'); },
+  // Referral code buttons (Trading header, hero pill): click copies the code.
+  document.querySelectorAll('button[data-code]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      if (btn.classList.contains('done')) return;
+      copyText(btn.dataset.code || REFERRAL_CODE).then(
+        function () { flash(btn, btn.dataset.done || 'copied ✓'); },
         function () {}
       );
     });
-  }
+  });
 }
 
 if (document.readyState === 'loading') {

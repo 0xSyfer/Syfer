@@ -288,3 +288,13 @@ html,body{overflow-x:clip}
   .tape{transform:rotate(-3deg)}
   .chip em{font-size:21px}
 }
+
+/* Home: referral code pill in the hero line, click copies SYFR */
+.pcode{display:inline-flex;align-items:center;gap:6px;margin-left:4px;padding:4px 10px 4px 11px;vertical-align:2px;cursor:pointer;
+  border:1px solid #5ed98f;border-radius:999px;background:#86efac;color:var(--ink);font-family:var(--mono);font-size:11px;
+  letter-spacing:.12em;text-transform:uppercase;line-height:1.2;white-space:nowrap;transition:transform .2s,box-shadow .2s}
+.pcode b{font-weight:700;letter-spacing:.16em}
+.pcode svg{width:12px;height:12px}
+.pcode:hover{transform:translateY(-1px);box-shadow:0 8px 20px -10px rgba(34,150,85,.7)}
+.pcode.done{background:var(--ink);border-color:var(--ink);color:#86efac}
+.hero .sub{max-width:none}
