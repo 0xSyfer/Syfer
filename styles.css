@@ -318,3 +318,9 @@ html,body{overflow-x:clip}
 .exit-x:hover{background:rgba(255,255,255,.2)}
 .exit{width:max-content;max-width:calc(100vw - 24px)}
 .exit-t span{white-space:nowrap}
+
+/* Home: a receipt flashes green now and then, like a price uptick on a terminal */
+.chip.tick{border-color:#86efac;background:rgba(134,239,172,.28);box-shadow:0 0 0 1px rgba(134,239,172,.5),0 0 26px -4px rgba(134,239,172,.75)}
+.chip.tick em{color:#bbf7d0;text-shadow:0 0 14px rgba(134,239,172,.9)}
+.chip em{transition:color .2s,text-shadow .2s}
+.chip{transition:border-color .2s,background .2s,box-shadow .2s}

@@ -198,8 +198,32 @@ function exitNudge() {
   box.addEventListener('mouseleave', function () { if (!box.hidden) timer = setTimeout(hide, 4000); });
 }
 
+// Home: every 1.6–3.2 s a receipt on screen flashes green for a moment (no motion for reduced-motion users).
+function tapeTicks() {
+  const chips = Array.prototype.slice.call(document.querySelectorAll('.tape .chip'));
+  if (!chips.length || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const next = function () { setTimeout(tick, 1600 + Math.random() * 1600); };
+  const tick = function () {
+    if (!document.hidden) {
+      const w = window.innerWidth;
+      const seen = chips.filter(function (c) {
+        const r = c.getBoundingClientRect();
+        return r.left > 0 && r.right < w && r.bottom > 0 && r.top < window.innerHeight;
+      });
+      const c = seen[Math.floor(Math.random() * seen.length)];
+      if (c) {
+        c.classList.add('tick');
+        setTimeout(function () { c.classList.remove('tick'); }, 650);
+      }
+    }
+    next();
+  };
+  next();
+}
+
 function init() {
   liveDock();
+  tapeTicks();
   exitNudge();
   telegramDirect();
   tabTitle();
