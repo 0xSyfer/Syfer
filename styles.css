@@ -316,3 +316,5 @@ html,body{overflow-x:clip}
 .exit-t:hover .a{transform:translateX(3px)}
 .exit-x{width:30px;height:30px;border:0;border-radius:50%;background:rgba(255,255,255,.1);color:#fff;font-size:18px;line-height:1;cursor:pointer}
 .exit-x:hover{background:rgba(255,255,255,.2)}
+.exit{width:max-content;max-width:calc(100vw - 24px)}
+.exit-t span{white-space:nowrap}

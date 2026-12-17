@@ -148,30 +148,49 @@ function tabTitle() {
   });
 }
 
-// Home, desktop: when the mouse leaves through the top of the page, a "Leaving?" bubble
-// offers the Telegram once per visit. Closes on ×, on Esc, or by itself after 9 s.
+// Home: a "Leaving?" bubble offers the Telegram once per visit.
+// Desktop: when the mouse leaves through the top of the page.
+// Phones: when the visitor, after scrolling down, flicks back up fast.
+// Closes on ×, on Esc, or by itself after 9 s.
 function exitNudge() {
   const box = document.getElementById('exit');
-  if (!box || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  if (!box) return;
   let shown = false;
   try { shown = sessionStorage.getItem('exitShown') === '1'; } catch (e) {}
   if (shown) return;
-  let armed = false, timer = null;
+  const mouse = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  let armed = false, done = false, timer = null;
   setTimeout(function () { armed = true; }, 4000);
   const hide = function () {
     box.classList.remove('show');
     clearTimeout(timer);
     setTimeout(function () { box.hidden = true; }, 300);
   };
-  const onOut = function (e) {
-    if (!armed || e.relatedTarget || e.clientY > 8) return;
+  const show = function () {
+    if (done || !armed) return;
+    done = true;
     document.removeEventListener('mouseout', onOut);
+    window.removeEventListener('scroll', onScroll);
     try { sessionStorage.setItem('exitShown', '1'); } catch (err) {}
     box.hidden = false;
     requestAnimationFrame(function () { requestAnimationFrame(function () { box.classList.add('show'); }); });
     timer = setTimeout(hide, 9000);
   };
-  document.addEventListener('mouseout', onOut);
+  const onOut = function (e) {
+    if (!e.relatedTarget && e.clientY <= 8) show();
+  };
+  // Phones: 220 px or more back up within 300 ms, once the visitor has been 400 px down.
+  let deepest = 0, marks = [];
+  const onScroll = function () {
+    const y = window.scrollY, t = Date.now();
+    deepest = Math.max(deepest, y);
+    marks.push({ y: y, t: t });
+    while (marks.length && t - marks[0].t > 300) marks.shift();
+    const top = marks.reduce(function (m, k) { return Math.max(m, k.y); }, y);
+    if (deepest > 400 && top - y > 220) show();
+  };
+  if (mouse) document.addEventListener('mouseout', onOut);
+  else window.addEventListener('scroll', onScroll, { passive: true });
   box.querySelector('.exit-x').addEventListener('click', hide);
   box.querySelector('.exit-t').addEventListener('click', hide);
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !box.hidden) hide(); });
