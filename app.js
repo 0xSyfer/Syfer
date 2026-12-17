@@ -144,7 +144,7 @@ function tabTitle() {
   if (!document.getElementById('hdock')) return;
   const base = document.title;
   document.addEventListener('visibilitychange', function () {
-    document.title = document.hidden ? '\uD83D\uDFE2 Syfer is live' : base;
+    document.title = document.hidden ? 'Syfer is live' : base;
   });
 }
 
