@@ -115,8 +115,43 @@ function liveDock() {
   }, { rootMargin: '-64px 0px 0px 0px' }).observe(cta);
 }
 
+// Phones: t.me links open the Telegram app straight away (skips the "Open in Telegram" web page).
+// If the app does not open, the normal t.me page loads instead.
+function telegramDirect() {
+  const ua = navigator.userAgent;
+  const phone = /Android|iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  if (!phone) return;
+  document.addEventListener('click', function (e) {
+    const a = e.target.closest && e.target.closest('a[href^="https://t.me/"]');
+    if (!a) return;
+    const m = a.href.match(/^https:\/\/t\.me\/([A-Za-z0-9_]{4,})\/?$/);
+    if (!m) return;
+    e.preventDefault();
+    const web = a.href;
+    let left = false;
+    const onHide = function () { if (document.hidden) left = true; };
+    document.addEventListener('visibilitychange', onHide);
+    window.location.href = 'tg://resolve?domain=' + m[1];
+    setTimeout(function () {
+      document.removeEventListener('visibilitychange', onHide);
+      if (!left && !document.hidden) window.location.href = web;
+    }, 1400);
+  });
+}
+
+// Home: the tab title calls the visitor back while they are on another tab.
+function tabTitle() {
+  if (!document.getElementById('hdock')) return;
+  const base = document.title;
+  document.addEventListener('visibilitychange', function () {
+    document.title = document.hidden ? '\uD83D\uDFE2 Syfer is live' : base;
+  });
+}
+
 function init() {
   liveDock();
+  telegramDirect();
+  tabTitle();
   renderBarSocials('bar-socials', SOCIALS);
   renderCards('socials', SOCIALS.filter(function (s) { return !s.barOnly; }));
   renderCards('trading', TRADING);
