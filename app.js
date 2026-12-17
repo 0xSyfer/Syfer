@@ -148,8 +148,40 @@ function tabTitle() {
   });
 }
 
+// Home, desktop: when the mouse leaves through the top of the page, a "Leaving?" bubble
+// offers the Telegram once per visit. Closes on ×, on Esc, or by itself after 9 s.
+function exitNudge() {
+  const box = document.getElementById('exit');
+  if (!box || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  let shown = false;
+  try { shown = sessionStorage.getItem('exitShown') === '1'; } catch (e) {}
+  if (shown) return;
+  let armed = false, timer = null;
+  setTimeout(function () { armed = true; }, 4000);
+  const hide = function () {
+    box.classList.remove('show');
+    clearTimeout(timer);
+    setTimeout(function () { box.hidden = true; }, 300);
+  };
+  const onOut = function (e) {
+    if (!armed || e.relatedTarget || e.clientY > 8) return;
+    document.removeEventListener('mouseout', onOut);
+    try { sessionStorage.setItem('exitShown', '1'); } catch (err) {}
+    box.hidden = false;
+    requestAnimationFrame(function () { requestAnimationFrame(function () { box.classList.add('show'); }); });
+    timer = setTimeout(hide, 9000);
+  };
+  document.addEventListener('mouseout', onOut);
+  box.querySelector('.exit-x').addEventListener('click', hide);
+  box.querySelector('.exit-t').addEventListener('click', hide);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !box.hidden) hide(); });
+  box.addEventListener('mouseenter', function () { clearTimeout(timer); });
+  box.addEventListener('mouseleave', function () { if (!box.hidden) timer = setTimeout(hide, 4000); });
+}
+
 function init() {
   liveDock();
+  exitNudge();
   telegramDirect();
   tabTitle();
   renderBarSocials('bar-socials', SOCIALS);
