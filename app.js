@@ -198,10 +198,31 @@ function exitNudge() {
   box.addEventListener('mouseleave', function () { if (!box.hidden) timer = setTimeout(hide, 4000); });
 }
 
-// Home: every 1.6–3.2 s a receipt on screen flashes green for a moment (no motion for reduced-motion users).
+// Home: every 1.6–3.2 s one multiple on screen lights up bright green and counts up from 0x
+// to its real value (no motion for reduced-motion users).
 function tapeTicks() {
   const chips = Array.prototype.slice.call(document.querySelectorAll('.tape .chip'));
   if (!chips.length || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const count = function (c) {
+    const em = c.querySelector('em');
+    if (!em || c.classList.contains('tick')) return;
+    const final = em.textContent;
+    const target = parseFloat(final);
+    if (!(target > 0)) return;
+    const dec = (final.split('.')[1] || '').replace(/[^0-9]/g, '').length;
+    em.style.minWidth = em.getBoundingClientRect().width + 'px';
+    c.classList.add('tick');
+    const start = performance.now(), ms = 900;
+    const step = function (now) {
+      const p = Math.min(1, (now - start) / ms);
+      const eased = 1 - Math.pow(1 - p, 3);
+      em.textContent = (target * eased).toFixed(dec) + 'x';
+      if (p < 1) return requestAnimationFrame(step);
+      em.textContent = final;
+      setTimeout(function () { c.classList.remove('tick'); em.style.minWidth = ''; }, 450);
+    };
+    requestAnimationFrame(step);
+  };
   const next = function () { setTimeout(tick, 1600 + Math.random() * 1600); };
   const tick = function () {
     if (!document.hidden) {
@@ -211,10 +232,7 @@ function tapeTicks() {
         return r.left > 0 && r.right < w && r.bottom > 0 && r.top < window.innerHeight;
       });
       const c = seen[Math.floor(Math.random() * seen.length)];
-      if (c) {
-        c.classList.add('tick');
-        setTimeout(function () { c.classList.remove('tick'); }, 650);
-      }
+      if (c) count(c);
     }
     next();
   };
