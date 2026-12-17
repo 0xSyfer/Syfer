@@ -239,8 +239,72 @@ function tapeTicks() {
   next();
 }
 
+// Home: the headline's second line spins like a slot reel every few seconds, then lands on the next phrase.
+// Screen readers and reduced-motion users keep the first phrase.
+function headlineReel() {
+  const reel = document.querySelector('.reel');
+  if (!reel || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const words = (reel.dataset.words || '').split('|').filter(Boolean);
+  const w = reel.querySelector('.w');
+  if (words.length < 2 || !w) return;
+  reel.setAttribute('aria-label', words[0]);
+  w.setAttribute('aria-hidden', 'true');
+  let i = 0;
+  const spin = function () {
+    if (document.hidden) return setTimeout(spin, 3200);
+    i = (i + 1) % words.length;
+    let n = 0;
+    const frame = function () {
+      w.classList.remove('spin', 'land');
+      void w.offsetWidth;
+      if (n < 6) {
+        w.textContent = words[(i + n) % words.length];
+        w.classList.add('spin');
+        n++;
+        setTimeout(frame, 70);
+      } else {
+        w.textContent = words[i];
+        w.classList.add('land');
+        setTimeout(spin, 3200);
+      }
+    };
+    frame();
+  };
+  setTimeout(spin, 2600);
+}
+
+// Home: clicking the Pump.fun buttons or the code pill bursts real multiples out of it, green like the tape.
+function multiplierBurst() {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const values = ['281x', '96x', '15x', '13x', '11x', '9.4x', '7.8x'];
+  document.addEventListener('click', function (e) {
+    const btn = e.target.closest && e.target.closest('.btn.pump, .pcode');
+    if (!btn) return;
+    const r = btn.getBoundingClientRect();
+    const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+    values.forEach(function (v, k) {
+      const el = document.createElement('span');
+      el.className = 'pop';
+      el.textContent = v;
+      const a = (-90 + (k - (values.length - 1) / 2) * 24 + (Math.random() * 12 - 6)) * Math.PI / 180;
+      const d = 70 + Math.random() * 60;
+      el.style.left = cx + 'px';
+      el.style.top = cy + 'px';
+      el.style.setProperty('--dx', Math.cos(a) * d * 1.5 + 'px');
+      el.style.setProperty('--dy', Math.sin(a) * d + 'px');
+      el.style.setProperty('--rot', (Math.random() * 24 - 12) + 'deg');
+      el.style.setProperty('--fs', (k === 0 ? 26 : 15 + Math.random() * 6) + 'px');
+      el.style.animationDelay = (k * 25) + 'ms';
+      document.body.appendChild(el);
+      setTimeout(function () { el.remove(); }, 1500);
+    });
+  });
+}
+
 function init() {
   liveDock();
+  headlineReel();
+  multiplierBurst();
   tapeTicks();
   exitNudge();
   telegramDirect();

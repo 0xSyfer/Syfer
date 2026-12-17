@@ -322,3 +322,22 @@ html,body{overflow-x:clip}
 /* Home: now and then one multiple lights up bright green and counts up to its value */
 .chip em{display:inline-block;transition:color .25s,text-shadow .25s}
 .chip.tick em{color:#d9ffe6;text-shadow:0 0 10px rgba(134,239,172,.95),0 0 26px rgba(74,222,128,.8)}
+
+/* Home: the second headline line spins like a slot reel and lands on the next phrase */
+.reel{display:inline-block}
+.reel .w{display:inline-block;will-change:transform,filter}
+.reel .w.spin{animation:reelspin .07s linear}
+.reel .w.land{animation:reelland .5s cubic-bezier(.2,1.4,.4,1)}
+@keyframes reelspin{from{transform:translateY(-38%);filter:blur(3px);opacity:.55}to{transform:translateY(38%);filter:blur(3px);opacity:.55}}
+@keyframes reelland{from{transform:translateY(-45%);filter:blur(2px);opacity:.4}to{transform:none;filter:none;opacity:1}}
+
+/* Home: real multiples burst out of the button on click (green, like the tape) */
+.pop{position:fixed;z-index:60;left:0;top:0;pointer-events:none;font-family:var(--disp);font-weight:700;font-size:var(--fs,18px);
+  letter-spacing:-.03em;color:#16a34a;text-shadow:0 0 12px rgba(134,239,172,.9),0 1px 0 #fff;
+  transform:translate(-50%,-50%);animation:popup 1.15s cubic-bezier(.15,.8,.3,1) both}
+@keyframes popup{
+  0%{transform:translate(-50%,-50%) scale(.4);opacity:0}
+  15%{opacity:1}
+  70%{opacity:1}
+  100%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1) rotate(var(--rot));opacity:0}
+}
